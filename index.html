@@ -67,6 +67,21 @@ body{--leafbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 </style>
 <main>
 <style>
+.mk{background:var(--deep);color:#fff;border-radius:18px;padding:18px;margin:16px 0;display:grid;gap:12px}.mk b{font-size:21px;line-height:1.2}.mk p{color:#cfe3d3;line-height:1.5}.mk .btn{background:var(--lime);color:#12301f;font-weight:700;min-height:50px}
+.mb{position:sticky;top:0;z-index:6;background:var(--deep);color:#fff;margin:0 -16px;padding:10px 16px;display:flex;align-items:center;gap:12px}.mb time{font-size:24px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}.mb time.low{color:#ffb184}.mb span{flex:1;color:#cfe3d3;font-size:14px;line-height:1.3}.mb .btn{background:var(--lime);color:#12301f;font-weight:700}
+.mg{display:grid;gap:18px;margin-top:16px}.mq h2{margin:0 0 4px;font-size:17px;color:var(--mute);font-weight:500}.mq .xs{font-size:20px;margin:8px 0 14px}.mq img{display:block;max-width:100%;max-height:46vh;border-radius:12px;background:#fff;margin:0 0 14px;border:1px solid var(--line)}
+.mo{display:grid;gap:8px}.mo button{background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 14px;text-align:start;line-height:1.45;font-weight:500;min-height:52px}.mo button[aria-pressed=true]{border-color:var(--G);background:var(--bg);box-shadow:inset 0 0 0 1px var(--G)}
+.mn{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.mn .btn{flex:1 1 auto}.mf[aria-pressed=true]{background:#ffe2a8!important;color:#4b3200!important}
+.mm h3{margin:0 0 8px}.mm div{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:14px}.mm button{background:var(--card);border-radius:10px;font-weight:500;border:2px solid transparent}.mm .an{background:var(--deep);color:#fff}.mm .fl{border-color:#f2b63c}.mm [aria-current=true]{outline:3px solid var(--S);outline-offset:1px}
+.mc{border:2px solid var(--S);border-radius:14px;padding:14px;margin-top:14px;display:grid;gap:10px}
+.ms{background:var(--deep);color:#fff;border-radius:20px;padding:22px 18px;margin:16px 0;display:grid;gap:6px}.ms strong{font-size:64px;line-height:1;font-weight:800;direction:ltr;text-align:start;unicode-bidi:isolate;justify-self:start}.ms p{color:#cfe3d3}
+.mt{display:grid;gap:10px;margin:14px 0}.mt>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;line-height:1.35}.mt i{grid-column:1/-1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.mt i::after{content:"";display:block;height:100%;width:var(--p);background:var(--Gb)}
+.mr{border-inline-start:0}.mr .ok,.mr .no{font-weight:700}.mr .ok{color:var(--G)}.mr .no{color:var(--S)}.mr li.r{background:#bfe8c8;color:#0b4a22}.mr li.w{background:#f8c8c1;color:#7d1a10}
+.lk{color:var(--G);text-decoration:underline;font-weight:500;padding:0 6px}.mh{font-size:15px;color:var(--mute);line-height:1.7}
+@media(min-width:1000px){.mb{margin:0 -32px;padding:12px 32px}.mg{grid-template-columns:minmax(0,1fr) 300px;gap:36px}.mm{position:sticky;top:84px;align-self:start}.mk{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:22px 26px}.mk>div{max-width:70ch}}
+</style>
+<section id="v-mock" hidden><div id="mx"></div></section>
+<style>
 body.exam #nav{display:none}.ct.ex.on{flex-direction:row;align-items:center}
 #xq{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
 #xt{margin:12px 0}#xr{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}#xr input{width:22px;height:22px;accent-color:var(--G)}
@@ -76,7 +91,7 @@ body.exam #nav{display:none}.ct.ex.on{flex-direction:row;align-items:center}
 .xc summary{cursor:pointer;color:var(--G);font-weight:700;padding:11px 0;min-height:44px}.xa{background:var(--bg);border-radius:10px;padding:10px 12px;line-height:1.5}.xa p+p{margin-top:6px}
 .xo{font-size:13px;color:var(--mute);line-height:1.6}.xo a{color:var(--G);padding:6px 4px}.xv{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 </style>
-<section id="v-exam" hidden><div id="xl"></div><div id="xb" hidden><input id="xq" type="search" placeholder="חיפוש בשאלות" aria-label="חיפוש בשאלות"><div class="chips wrap" id="xt"></div><label id="xr"><input type="checkbox" id="xo1">רק שאלות שחזרו ביותר ממועד אחד</label><p class="muted" id="xn" role="status"></p><div id="xi"></div><button class="btn" id="xmore" hidden>עוד שאלות</button><details><summary>איך ספרנו, ומה חסר</summary><div id="xh"></div></details></div></section>
+<section id="v-exam" hidden><div id="xl"></div><div id="xb" hidden><div id="mkc"></div><h2>כל השאלות</h2><input id="xq" type="search" placeholder="חיפוש בשאלות" aria-label="חיפוש בשאלות"><div class="chips wrap" id="xt"></div><label id="xr"><input type="checkbox" id="xo1">רק שאלות שחזרו ביותר ממועד אחד</label><p class="muted" id="xn" role="status"></p><div id="xi"></div><button class="btn" id="xmore" hidden>עוד שאלות</button><details><summary>איך ספרנו, ומה חסר</summary><div id="xh"></div></details></div></section>
 <style>
 #cs{display:grid;gap:12px;margin:16px 0}.ct{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;overflow:hidden;text-align:start;padding:0;width:100%}
 .ct>svg{width:96px;flex:none}.ct span{padding:12px 0 12px 14px;color:var(--mute);line-height:1.35}.ct b{display:block;color:var(--ink);font-size:19px;line-height:1.25;margin-bottom:3px}
@@ -619,11 +634,11 @@ $('cs').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.v)};
 let XD=null,xt=0,xn=30,xfl=[];
 const hx=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const xb=(p,e,t)=>p.b.slice(p.at+e[0],p.at+e[0]+e[1],t);
-async function exam(msg=''){const p=pack||await packGet();if(cur!='exam')return;
+async function exam(msg='',quiet){const p=pack||await packGet();if(cur!='exam'&&!quiet)return;
  if(p&&p.ix.exams&&XD?.p!=p)try{XD={p,...JSON.parse(await xb(p,p.ix.exams).text())}}catch{XD=null;msg='לא הצלחתי לקרוא את השאלות. נסו לבחור את הקובץ שוב.'}
- const ok=p&&p.ix.exams&&XD;$('xb').hidden=!ok;
+ if(quiet)return;const ok=p&&p.ix.exams&&XD;$('xb').hidden=!ok;
  $('xl').innerHTML=ok?'':'<div class="xc">'+(msg?`<p role="status"><b>${msg}</b></p>`:'')+`<p>שאלות המבחנים שייכות לאוניברסיטה והאתר ציבורי, לכן הן נטענות מקובץ המקורות שנשמר רק במכשיר הזה.</p><p style="margin:10px 0">${p?'קובץ המקורות שבמכשיר הזה ישן ואין בו שאלות. ':''}בחרו פעם אחת את הקובץ course-sources-with-exams.alps.</p><button class="btn" id="xpick">בחירת הקובץ</button></div>`;
- if(ok){$('xt').innerHTML=[[0,'הכול'],...XD.topics.map(t=>[t.id,t.name])].map(([i,n])=>`<button data-t="${i}" aria-pressed="${i==xt}">${hx(n)}</button>`).join('');$('xh').innerHTML=[XD.meta.counting_rule,XD.meta.merge_rule,...XD.meta.notes].filter(Boolean).map(t=>`<p style="margin:8px 0">${hx(t)}</p>`).join('');xlist();if(msg)$('xn').textContent=msg+' '+$('xn').textContent}}
+ if(ok){mcard();$('xt').innerHTML=[[0,'הכול'],...XD.topics.map(t=>[t.id,t.name])].map(([i,n])=>`<button data-t="${i}" aria-pressed="${i==xt}">${hx(n)}</button>`).join('');$('xh').innerHTML=[XD.meta.counting_rule,XD.meta.merge_rule,...XD.meta.notes].filter(Boolean).map(t=>`<p style="margin:8px 0">${hx(t)}</p>`).join('');xlist();if(msg)$('xn').textContent=msg+' '+$('xn').textContent}}
 const XF={none:'אין תשובה במבחן.',handwritten:'התשובה מסימון בכתב יד, לא תשובון רשמי.',handwritten_unclear:'הסימון בכתב היד לא ברור.'};
 function xvar(v,q){const E=o=>XD.exams.find(e=>e.id==o.exam),dif=v.flags.includes('answers_differ');
  return `<div class="xs">${hx(v.stem)}</div>${v.flags.includes('figure_missing')?'<p class="muted">האיור של השאלה חסר, כי בסריקה יש עליו כתב יד.</p>':''}${v.figures.map(f=>`<img data-f="${hx(f.split('/').pop())}" alt="איור לשאלה">`).join('')}${v.options.length?`<ol>${v.options.map((o,i)=>`<li>${'אבגדהוזח'[i]}. ${hx(o)}</li>`).join('')}</ol>`:''}
@@ -638,13 +653,60 @@ $('xi').addEventListener('toggle',e=>{const d=e.target;if(d.matches('.xmv')&&d.o
 $('xq').oninput=()=>{xn=30;xlist()};$('xo1').onchange=()=>{xn=30;xlist()};$('xmore').onclick=()=>{xn+=30;xlist()};
 $('xt').onclick=e=>{const b=e.target.closest('button');if(b){xt=+b.dataset.t;xn=30;[...$('xt').children].forEach(c=>c.setAttribute('aria-pressed',c==b));xlist()}};
 $('xl').onclick=e=>{if(e.target.id=='xpick')$('sdf').click()};
+/* ---------- a random exam. Change the structure or the time here only ----------
+   parts, points and mix: the 2018-2020 exams (40 true/false at 1.25, 25 multiple choice at 2, about 11 of them with a picture).
+   time and pass mark: the course syllabus for 2026-27. n and f: questions per topic, and how many of them carry a picture. */
+const MX={min:120,pass:60,parts:[
+{k:'tf',t:'חלק א',d:'נכון או לא נכון',pt:1.25,n:{1:8,2:7,3:5,4:9,5:11},f:{}},
+{k:'mc',t:'חלק ב',d:'בחירת התשובה הנכונה ביותר',pt:2,n:{1:4,2:1,3:4,4:7,5:9},f:{1:1,2:0,3:2,4:3,5:5}}]};
+const MN=MX.parts.reduce((s,p)=>s+Object.values(p.n).reduce((a,b)=>a+b),0),MT=`${MX.min/60==2?'שעתיים':MX.min+' דקות'}`;
+let MK=null,mtick=0,mask=false,mwrong=true;
+const TF=['נכון','לא נכון'],msave=()=>store.set('mock',MK);
+const mkind=v=>{const bad=['no_answer','handwritten_answer','unclear_answer','answers_differ','figure_missing','struck_out'];if(v.answer_source!='official'||!v.answer_text||v.flags.some(f=>bad.includes(f)))return;if(v.type=='true_false')return TF.includes(v.answer_text)&&'tf';return v.options.length>1&&v.options.filter(o=>o==v.answer_text).length==1&&'mc'};
+const mpick=(L,w)=>{let r=Math.random()*L.reduce((s,x)=>s+w(x),0);for(const x of L)if((r-=w(x))<=0)return x;return L[L.length-1]};
+/* weight = in how many exam sittings the question appeared; questions from the last two drawn exams get a tenth of it */
+function mdraw(){const last=new Set(store.get('mocklast',[]).flat()),used=new Set(),out=[];
+ const w=q=>q.count*(last.has(q.id)?.1:1);
+ const take=(p,t,pic,n)=>{for(;n>0;n--){const L=XD.questions.filter(q=>q.topic==t&&!used.has(q.id)&&q.variations.some(v=>mkind(v)==p.k&&(pic==null||!!v.figures.length==pic)));if(!L.length)return n;const q=mpick(L,w),vs=q.variations.map((v,i)=>[v,i]).filter(([v])=>mkind(v)==p.k&&(pic==null||!!v.figures.length==pic)),[,i]=mpick(vs,([v])=>v.occurrences.length);used.add(q.id);out.push({q:q.id,v:i,p:MX.parts.indexOf(p),t})}return 0};
+ [...MX.parts].reverse().forEach(p=>{for(const t in p.n){if(p.k=='tf'){take(p,t,null,p.n[t]);continue}const f=p.f[t]||0,m=take(p,t,true,f)+take(p,t,false,p.n[t]-f);if(m)take(p,t,null,m)}});
+ const A=out.filter(x=>x.p==0),B=shuf(out.filter(x=>x.p==1));A.sort((a,b)=>a.t-b.t);
+ store.set('mocklast',[[...used],...store.get('mocklast',[])].slice(0,2));return[...A,...B]}
+const mv=x=>XD.questions.find(q=>q.id==x.q)?.variations[x.v],mopt=v=>v.type=='true_false'?TF:v.options,mright=(x,i)=>{const v=mv(x);return MK.a[i]!=null&&mopt(v)[MK.a[i]]==v.answer_text};
+const mleft=()=>Math.max(0,MK.end-Date.now()),mfmt=s=>{s=Math.ceil(s/1000);const p=n=>String(n).padStart(2,'0');return`${Math.floor(s/3600)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`};
+const mnum=n=>String(Math.round(n*100)/100);
+function mstart(){MK={id:Date.now(),sig:XD.meta.questions+'/'+XD.meta.occurrences,l:mdraw(),a:{},f:{},i:0,end:Date.now()+MX.min*6e4,done:0};mask=false;mwrong=true;msave();location.hash=='#mock'?mock():nav('mock')}
+function mfinish(){const now=Date.now();MK.done=Math.min(now,MK.end);MK.late=now>=MK.end;MK.g=MK.l.reduce((s,x,i)=>s+(mright(x,i)?MX.parts[x.p].pt:0),0);mask=false;msave();store.set('mockhist',[{d:MK.done,g:MK.g},...store.get('mockhist',[])].slice(0,20));mock();scrollTo(0,0)}
+function mload(){MK??=store.get('mock',null);if(MK&&XD&&(MK.sig!=XD.meta.questions+'/'+XD.meta.occurrences||!MK.l.every(mv)))MK=null}
+function mcard(){mload();const run=MK&&!MK.done,h=store.get('mockhist',[]);
+ $('mkc').innerHTML=`<div class="mk"><div><b>${run?'יש לך מבחן פתוח':'תגריל לי מבחן'}</b><p>${run?`ענית על ${Object.keys(MK.a).length} מתוך ${MK.l.length}. השעון ממשיך לרוץ.`:`${MN} שאלות, ${MT}, ציון בסוף. המבנה לפי מבחני 2018 עד 2020, ושאלה שהופיעה ביותר מבחנים נבחרת בסבירות גבוהה יותר.`}</p></div><button class="btn" id="mgo">${run?'להמשיך במבחן':'תגריל לי מבחן'}</button></div>${h.length?`<p class="mh">הציונים האחרונים: ${h.slice(0,6).map(x=>`<b>${mnum(x.g)}</b> (${new Date(x.d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})})`).join(', ')}${MK?.done?' <button class="lk" id="mlast">לתוצאות המבחן האחרון</button>':''}</p>`:''}`}
+$('mkc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='mgo')MK&&!MK.done?nav('mock'):mstart();if(b.id=='mlast')nav('mock')};
+async function mock(){const p=pack||await packGet();if(cur!='mock')return;if(!XD&&p&&p.ix.exams)await exam('',1);mload();if(!XD||!MK)return nav('exam');clearInterval(mtick);if(MK.done)return mres();if(!mleft())return mfinish();mtick=setInterval(mclock,500);mrun()}
+function mclock(){if(cur!='mock'||MK.done)return clearInterval(mtick);const l=mleft();if(!l)return mfinish();const t=$('mtm');if(t){t.textContent=mfmt(l);t.classList.toggle('low',l<6e5)}}
+function mrun(top){const x=MK.l[MK.i],v=mv(x),P=MX.parts[x.p],n=Object.keys(MK.a).length,o=mopt(v);
+ $('mx').innerHTML=`<div class="mb"><time id="mtm" role="timer" aria-label="הזמן שנשאר"></time><span>ענית על ${n} מתוך ${MK.l.length}</span><button class="btn" data-m="end">הגשה</button></div>
+ ${mask?`<div class="mc" role="alertdialog" aria-label="הגשת המבחן"><b>להגיש את המבחן?</b><p>${MK.l.length-n?`נשארו ${MK.l.length-n} שאלות בלי תשובה, והן ייחשבו כטעות.`:'ענית על כל השאלות.'} אחרי ההגשה אי אפשר לשנות תשובות.</p><div class="mn"><button class="btn" data-m="yes">להגיש</button><button class="btn alt" data-m="no">להמשיך במבחן</button></div></div>`:''}
+ <div class="mg"><div class="mq"><h2>${P.t}, ${P.d}. שאלה ${MK.i+1} מתוך ${MK.l.length}, ${P.pt} נקודות</h2><div class="xs">${hx(v.stem)}</div>${v.figures.map(f=>`<img data-f="${hx(f.split('/').pop())}" alt="איור לשאלה">`).join('')}
+ <div class="mo">${o.map((t,i)=>`<button data-o="${i}" aria-pressed="${MK.a[MK.i]===i}">${v.type=='true_false'?'':'אבגדהוזח'[i]+'. '}${hx(t)}</button>`).join('')}</div>
+ <div class="mn"><button class="btn alt" data-m="prev" ${MK.i?'':'disabled'}>הקודמת</button><button class="btn alt mf" data-m="flag" aria-pressed="${!!MK.f[MK.i]}">${MK.f[MK.i]?'מסומנת לחזרה':'לסמן לחזרה'}</button><button class="btn" data-m="next" ${MK.i<MK.l.length-1?'':'disabled'}>הבאה</button></div></div>
+ <div class="mm">${MX.parts.map((p,k)=>`<h3>${p.t}</h3><div>${MK.l.map((y,i)=>y.p==k?`<button data-j="${i}" class="${MK.a[i]!=null?'an':''} ${MK.f[i]?'fl':''}" aria-current="${i==MK.i}" aria-label="שאלה ${i+1}${MK.a[i]!=null?', נענתה':''}${MK.f[i]?', מסומנת לחזרה':''}">${i+1}</button>`:'').join('')}</div>`).join('')}</div></div>`;
+ xpics($('mx'));mclock();if(top)scrollTo(0,$('v-mock').offsetTop)}
+function mres(){const S=(f)=>MK.l.reduce((s,x,i)=>f(x)?[s[0]+(mright(x,i)?1:0),s[1]+1]:s,[0,0]),row=(n,[a,b],e='')=>`<div><span>${n}</span><b>${a} מתוך ${b}${e}</b><i style="--p:${b?a/b*100:0}%"></i></div>`,mn=Math.round((MK.done-(MK.end-MX.min*6e4))/6e4),L=MK.l.map((x,i)=>i).filter(i=>!mwrong||!mright(MK.l[i],i));
+ $('mx').innerHTML=`<div class="ms"><span>הציון שלך</span><strong>${mnum(MK.g)}</strong><p>${MK.g>=MX.pass?`עברת. ציון המעבר במבחן המסכם הוא ${MX.pass}.`:`ציון המעבר במבחן המסכם הוא ${MX.pass}. כדאי לעבור על הטעויות ולנסות שוב.`} ${MK.late?'הזמן נגמר והמבחן הוגש אוטומטית.':mn<1?'סיימת בפחות מדקה.':mn==1?'סיימת בדקה אחת.':`סיימת ב-${mn} דקות.`}</p></div>
+ <div class="mt">${MX.parts.map((p,k)=>{const s=S(x=>x.p==k);return row(`${p.t}, ${p.d}`,s,`, ${mnum(s[0]*p.pt)} נק'`)}).join('')}</div><h2>לפי נושא</h2><div class="mt">${XD.topics.map(t=>row(hx(t.name),S(x=>x.t==t.id))).join('')}</div>
+ <div class="mn"><button class="btn" data-m="new">להגריל מבחן חדש</button></div><h2>מעבר על התשובות</h2><div class="chips">${[[1,'רק טעויות'],[0,'כל השאלות']].map(([k,n])=>`<button data-w="${k}" aria-pressed="${mwrong==!!k}">${n}</button>`).join('')}</div>${L.length?'':'<p>אין טעויות. כל הכבוד.</p>'}
+ ${L.map(i=>{const x=MK.l[i],v=mv(x),ok=mright(x,i),o=mopt(v),oc=v.occurrences.find(c=>c.answer_source=='official')||v.occurrences[0],E=XD.exams.find(e=>e.id==oc.exam),u=XD.drive[oc.exam];return`<article class="xc mr"><div class="xm"><b>שאלה ${i+1}</b><span class="${ok?'ok':'no'}">${ok?'נכון':MK.a[i]==null?'לא ענית':'טעות'}</span></div><div class="xs">${hx(v.stem)}</div>${v.figures.map(f=>`<img data-f="${hx(f.split('/').pop())}" alt="איור לשאלה">`).join('')}<ol>${o.map((t,j)=>`<li class="${t==v.answer_text?'r':MK.a[i]===j?'w':''}">${v.type=='true_false'?'':'אבגדהוזח'[j]+'. '}${hx(t)}${t==v.answer_text?' (התשובה הנכונה)':MK.a[i]===j?' (התשובה שלך)':''}</li>`).join('')}</ol><div class="xo">${hx(E.label)}${oc.part?`, חלק ${hx(oc.part)}`:''}, שאלה ${oc.number}, עמ' ${oc.page} ${u?`<a href="https://drive.google.com/file/d/${u}/view" target="_blank" rel="noopener">למקור</a>`:''}</div></article>`}).join('')}`;xpics($('mx'))}
+$('mx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m,go=i=>{MK.i=i;msave();mrun(1)};
+ if(b.dataset.w)return mwrong=b.dataset.w=='1',mres();if(m=='new')return mstart(),scrollTo(0,0);if(MK.done)return;if(!mleft())return mfinish();
+ if(b.dataset.j)return go(+b.dataset.j);if(b.dataset.o){const o=+b.dataset.o;MK.a[MK.i]===o?delete MK.a[MK.i]:MK.a[MK.i]=o;msave();return mrun()}
+ if(m=='prev')go(MK.i-1);if(m=='next')go(MK.i+1);if(m=='flag'){MK.f[MK.i]?delete MK.f[MK.i]:MK.f[MK.i]=1;msave();mrun()}
+ if(m=='end'){mask=true;mrun(1)}if(m=='no'){mask=false;mrun()}if(m=='yes')mfinish()};
 /* routing */
-const VW={sprint:'ריצה לפני בוחן',topics:'נושאי הבוחן',cards:'כרטיסיות',quiz:'בוחן תרגול',terms:'מושגים',exam:'הכנה למבחן המסכם'};
-function route(){const h=location.hash.slice(1),k=GR[h]||VW[h]||h=='home'?h:'course',g=GR[k],top=k=='course';cur=k;document.body.classList.toggle('course',top);document.body.classList.toggle('exam',k=='exam');if(k=='exam')exam();for(const v of['course','exam','home','group','sprint','topics','cards','quiz','terms'])$('v-'+v).hidden=v!=(g?'group':k);
- $('ttl').textContent=g?g.n:top?'Agriculture Learning Platform':VW[k]||T4;$('ttl').className=k=='home'?'long':'';$('sub').textContent=g?g.f:top?'בחרו נושא. הנושאים מחולקים לפי הבחנים.':'לחצו על גמטופיט או ספורופיט כדי לראות איפה הוא בכל קבוצה, ואז היכנסו לקבוצה.';$('sub').hidden=!!VW[k];$('back').hidden=top;$('back').textContent=g?'חזרה לנושא':'כל הנושאים';$('tog').hidden=top||!!VW[k];
+const VW={sprint:'ריצה לפני בוחן',topics:'נושאי הבוחן',cards:'כרטיסיות',quiz:'בוחן תרגול',terms:'מושגים',exam:'הכנה למבחן המסכם',mock:'מבחן לתרגול'};
+function route(){const h=location.hash.slice(1),k=GR[h]||VW[h]||h=='home'?h:'course',g=GR[k],top=k=='course';cur=k;document.body.classList.toggle('course',top);document.body.classList.toggle('exam',k=='exam'||k=='mock');if(k=='exam')exam();if(k=='mock')mock();for(const v of['course','exam','mock','home','group','sprint','topics','cards','quiz','terms'])$('v-'+v).hidden=v!=(g?'group':k);
+ $('ttl').textContent=g?g.n:top?'Agriculture Learning Platform':VW[k]||T4;$('ttl').className=k=='home'?'long':'';$('sub').textContent=g?g.f:top?'בחרו נושא. הנושאים מחולקים לפי הבחנים.':'לחצו על גמטופיט או ספורופיט כדי לראות איפה הוא בכל קבוצה, ואז היכנסו לקבוצה.';$('sub').hidden=!!VW[k];$('back').hidden=top;$('back').textContent=g?'חזרה לנושא':k=='mock'?'חזרה להכנה למבחן':'כל הנושאים';$('tog').hidden=top||!!VW[k];
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v==(g?'home':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(g)openG(k);scrollTo(0,0);document.body.style.overflow=k=='sprint'?'hidden':'';if(k=='sprint'){setShow('all');const i=store.get('slide',0);sgo(i<SL.length-1?i:0,'instant')}}
 const nav=k=>{if(location.hash.slice(1)==k)route();else location.hash=k};
-$('nav').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.v)};$('back').onclick=()=>nav(GR[cur]?'home':'course');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.v)};$('back').onclick=()=>nav(GR[cur]?'home':cur=='mock'?'exam':'course');
 $('grid').onclick=$('subs').onclick=e=>{const b=e.target.closest('[data-g]');if(b)nav(b.dataset.g)};
 $('tog').onclick=e=>{const b=e.target.closest('button');if(b)setShow(b.dataset.s)};
 addEventListener('hashchange',route);topics();mk();qstart();terms();route();
