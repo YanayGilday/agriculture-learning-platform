@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Agriculture Learning Platform</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#12402c"><meta name="apple-mobile-web-app-title" content="Agriculture"><meta name="robots" content="noindex">
+<style>@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2190-2193,U+2212}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1f17);--ink:light-dark(#14281d,#e9f3ea);--mute:light-dark(#4d6356,#a9c0b0);--card:light-dark(#eef5e6,#1a3024);--line:light-dark(#c9d9c2,#345242);--deep:#12402c;--G:light-dark(#08704f,#5fd3a4);--S:light-dark(#b83c08,#ff9a62);--Gb:#0a7a57;--Sb:#c2410c;--lime:#d3ec7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+main{max-width:1080px;margin:auto;padding:0 16px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05;font-weight:800}h2{font-size:22px;line-height:1.2;margin:30px 0 10px}h3{font-size:17px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--S);outline-offset:2px}
+.G,.S,.E{transition:opacity .3s}
+[data-show=g] .S,[data-show=s] .G{opacity:.1}[data-show=g] .E,[data-show=s] .E{opacity:.3}
+.pl{font-weight:700;direction:ltr;unicode-bidi:isolate}.pn{color:var(--G)}.p2n{color:var(--S)}
+.btn{background:var(--deep);color:#fff;border-radius:12px;padding:8px 18px;font-weight:500}.btn.alt{background:var(--card);color:var(--ink)}.btn:disabled{opacity:.4}
+.muted{color:var(--mute);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-show="all">
+<style>
+header{background:var(--deep);color:#fff;padding:18px 16px 14px}
+header>div{max-width:1048px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header p{color:#cfe3d3;font-size:15px;flex-basis:100%}
+#back{background:#ffffff22;border-radius:12px;padding:6px 14px;font-weight:500}
+.tog{position:sticky;top:0;z-index:5;background:var(--deep);padding:8px 16px 12px}
+.tog>div{max-width:1048px;margin:auto;display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:6px}
+.tog button{background:#ffffff1f;color:#fff;border-radius:12px;font-weight:700;line-height:1.15;padding:6px 4px;min-height:50px}
+.tog button[aria-pressed=true]{background:var(--lime);color:#12301f}
+.tog [data-s=g][aria-pressed=true]{background:#7fe0b6}.tog [data-s=s][aria-pressed=true]{background:#ffb184}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+#grid button{background:var(--card);border-radius:18px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column}
+#grid .w{grid-column:span 2}.pics{display:flex;width:100%}.pics svg{flex:1;width:0}
+svg{display:block;width:100%;height:auto}
+#grid span{padding:10px 12px 12px;display:block;font-size:14px;line-height:1.35}#grid b{display:block;font-size:18px}
+@media(min-width:760px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:42px}}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;max-width:150px;min-height:60px;font-size:14px;font-weight:500;color:var(--mute);border-top:4px solid transparent}
+nav button[aria-current=page]{color:var(--ink);font-weight:700;border-color:var(--Gb)}
+</style>
+<header><div><button id="back" hidden>חזרה לבית</button><h1 id="ttl">Agriculture Learning Platform</h1><p id="sub">לחצו על גמטופיט או ספורופיט כדי לראות איפה הוא בכל קבוצה, ואז היכנסו לקבוצה.</p></div></header>
+<div class="tog" id="tog"><div><button data-s="all" aria-pressed="true">הכול</button><button data-s="g" aria-pressed="false">גמטופיט <span class="pl">(n)</span></button><button data-s="s" aria-pressed="false">ספורופיט <span class="pl">(2n)</span></button></div></div>
+<main>
+<style>
+#cs{display:grid;gap:12px;margin:16px 0}.ct{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;overflow:hidden;text-align:start;padding:0;width:100%}
+.ct>svg{width:96px;flex:none}.ct span{padding:12px 0 12px 14px;color:var(--mute);line-height:1.35}.ct b{display:block;color:var(--ink);font-size:19px;line-height:1.25;margin-bottom:3px}
+.ct.on{flex-direction:column;align-items:stretch;gap:0;background:var(--deep)}.ct.on span{padding:14px 16px 16px;color:#cfe3d3}.ct.on b{color:#fff;font-size:21px}.ct.on em{display:inline-block;font-style:normal;font-weight:700;background:var(--lime);color:#12301f;border-radius:12px;padding:8px 18px;margin-top:12px}
+.ct .pics svg{min-width:0}#ttl.long{font-size:25px;line-height:1.15}
+.course{padding-bottom:24px}.course nav{display:none}
+@media(min-width:760px){#cs{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.ct{grid-column:span 2;flex-direction:column;align-items:stretch;gap:0}.ct>svg{width:100%;aspect-ratio:16/10}.ct span{padding:14px 18px 18px}.ct.on{grid-column:span 4}.ct.on .pics{flex:1;align-items:center;background:#e3f0ea}.ct:last-child>svg{flex:1}#ttl.long{font-size:34px}}
+@media(min-width:1000px){body.course{padding-inline-start:0}}
+@media(hover:hover) and (pointer:fine){.ct.on:hover{box-shadow:0 0 0 4px var(--Gb)}}
+</style>
+<section id="v-course" hidden><div id="cs"></div></section>
+<section id="v-home"><button id="run"><b>ריצה לפני בוחן</b><span>כל מה שקריטי, מסך אחרי מסך</span></button><div id="grid"></div>
+<h2>מה מתאים ליבשה?</h2><div id="adapt"></div>
+</section>
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}.chips.wrap{flex-wrap:wrap}
+.chips button{flex:none;background:var(--card);border-radius:22px;padding:6px 16px;font-weight:500}.chips button[aria-pressed=true]{background:var(--Gb);color:#fff}
+.two{display:grid;gap:16px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+.pic{border-radius:18px;overflow:hidden;background:#e3f0ea}
+.pin{cursor:pointer}.pin circle{fill:#fff;stroke:#12301f;stroke-width:2}.pin text{font:700 15px Rubik,Arial;text-anchor:middle;fill:#12301f}.pin line{stroke:#12301f;stroke-width:1.5}
+.pin.on circle{fill:#12301f}.pin.on text{fill:#fff}.pin.ok circle{fill:#7fe0b6}.pin.no circle{fill:#ff8d7a}
+.info{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;min-height:96px}.info b{font-size:18px}
+.parts{display:grid;gap:4px}.parts button{display:flex;gap:10px;align-items:center;text-align:start;padding:6px 10px;border-radius:10px}.parts button.on{background:var(--card)}
+.parts i{font-style:normal;font-weight:700;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none;font-size:14px}.parts .pl{margin-inline-start:auto}
+.ring{position:relative;max-width:380px;margin:auto}.ring div{position:absolute;inset:27%;display:grid;place-content:center;text-align:center;font-weight:700;line-height:1.25;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+dl{margin:0;display:grid;gap:0 24px}@media(min-width:760px){dl{grid-template-columns:1fr 1fr}}
+dl div{padding:11px 0;border-bottom:1px solid var(--line)}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-weight:500}
+details{border-bottom:1px solid var(--line)}summary{padding:12px 0;font-weight:700;cursor:pointer;min-height:44px}details p{padding:0 0 14px}
+</style>
+<section id="v-group" hidden>
+<div class="chips" id="subs"></div><p id="gnote" class="muted"></p>
+<h2>איברים בציור</h2><div class="chips" id="scs"></div>
+<div class="two"><div><div class="pic" id="pic"></div><div class="info" id="info" aria-live="polite"></div><button class="btn" id="find">תרגול: מצאו את האיבר</button></div><div class="parts" id="parts"></div></div>
+<h2>מחזור החיים</h2>
+<div class="two"><div class="ring" id="ring"></div><div><div class="info" id="step" aria-live="polite"></div><div class="row"><button class="btn alt" id="prev">הקודם</button><button class="btn" id="next">השלב הבא</button></div></div></div>
+<h2>כל מה שצריך לדעת לבוחן</h2><dl id="facts"></dl>
+</section>
+<style>
+.cmp button{display:block;width:100%;text-align:start;padding:12px 0;border-bottom:1px solid var(--line)}.cmp b{display:block}.cmp .hid{color:var(--mute);font-weight:500}
+.fc{width:100%;min-height:260px;border-radius:20px;background:var(--deep);color:#fff;padding:24px;display:grid;place-content:center;text-align:center;gap:10px;font-size:18px}.fc b{font-size:30px;line-height:1.15}.fam{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.fam i{font-style:normal;font-size:14px;font-weight:500;line-height:1.3;padding:4px 12px;border-radius:14px;background:var(--lime);color:#12301f}details .fam{justify-content:flex-start;margin:0 0 14px}details p:has(+.fam){padding-bottom:8px}
+.fc.f{background:var(--card);color:var(--ink)}
+.opts{display:grid;gap:10px;margin:16px 0}.opts button{background:var(--card);border-radius:14px;padding:12px 16px;text-align:start;font-weight:500;border:2px solid transparent}
+.opts .ok{border-color:var(--G)}.opts .no{border-color:var(--S);text-decoration:line-through}
+.bar{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--Gb)}
+select{width:100%;font:inherit;font-weight:500;padding:12px 14px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=search]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:16px 0}
+.q{font-size:20px;font-weight:700;line-height:1.35;margin-top:14px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}label.ck input{width:22px;height:22px;accent-color:var(--Gb)}
+</style>
+<style>
+#run{display:block;width:100%;margin-top:16px;background:var(--Sb);color:#fff;border-radius:18px;padding:14px 18px;text-align:start}#run b{display:block;font-size:22px;line-height:1.2}
+#v-sprint{position:fixed;inset:0;height:100dvh;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.sh{background:var(--deep);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center}.sh button{background:#ffffff22;border-radius:12px;padding:6px 16px}.segs{flex:1;display:flex;gap:3px}.segs i{flex:1;height:6px;border-radius:3px;background:#ffffff38}.segs i.on{background:var(--lime)}
+#sl{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sd{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:18px 16px 28px}.sd>div{max-width:640px;margin:auto}.sd h2{font-size:27px;font-weight:800;margin:0 0 12px}
+.sd ul{list-style:none;margin:14px 0 0;padding:0}.sd li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.sd .pic{max-width:220px;margin:auto;cursor:pointer;width:100%}.sd .cap{text-align:center;margin-top:6px}
+.key{background:var(--lime);color:#12301f;border-radius:14px;padding:12px 14px;font-weight:700;margin-top:14px;line-height:1.4}
+.sd table{width:100%;border-collapse:collapse;font-size:14px}.sd th,.sd td{padding:10px 3px;border-bottom:1px solid var(--line);text-align:start}.sd td:first-child{font-weight:700}.sd .hot{background:var(--lime);color:#12301f;font-weight:700}
+.flow{display:grid;gap:6px}.flow div{border-radius:12px;padding:9px 14px;color:#fff;font-weight:700;display:flex;justify-content:space-between;background:var(--Gb)}.flow .d{background:var(--Sb)}.flow p{text-align:center;font-weight:700;font-size:15px}
+.tf{display:block;width:100%;text-align:start;background:var(--card);border-radius:14px;padding:11px 14px;margin-bottom:8px;font-weight:500;line-height:1.4}.tf b{display:block;margin-top:4px}
+.sf{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+</style>
+<section id="v-sprint" hidden><div class="sh"><button id="sx">סגירה</button><div class="segs" id="sg"></div><span id="sc"></span></div><div id="sl"></div><div class="sf"><button class="btn alt" id="sp">הקודם</button><button class="btn" id="sn">הבא</button></div></section>
+<section id="v-topics" hidden><p class="muted" id="tprog" style="padding-top:14px"></p><label for="tps" style="display:block;font-weight:700;margin:12px 0 6px">בחרו נושא</label><select id="tps"></select><h2 id="tname"></h2>
+<label class="ck"><input type="checkbox" id="hide"> הסתירו תשובות, ואגלה בלחיצה</label><div class="cmp" id="cmp"></div><label class="ck"><input type="checkbox" id="done"> אני יודע את הנושא הזה</label></section>
+<section id="v-cards" hidden><div class="chips" id="cf"></div><p class="muted" id="cprog"></p><button class="fc" id="fc"></button><div class="row" style="margin-top:14px"><button class="btn" id="know">ידעתי</button><button class="btn alt" id="again">עוד פעם</button><button class="btn alt" id="creset">התחלה מחדש</button></div><p class="muted kb">במקלדת: רווח להיפוך, חץ שמאלה "ידעתי", חץ ימינה "עוד פעם".</p></section>
+<section id="v-quiz" hidden><div class="chips wrap" id="qm"></div><div id="qx" hidden></div><div class="qw" id="qw"><div class="bar"><i id="qb"></i></div><p class="muted" id="qs"></p><p class="q" id="qq"></p><div class="opts" id="qo"></div><div id="qe" class="info" hidden></div><button class="btn" id="qn" hidden>לשאלה הבאה</button><p class="muted kb">במקלדת: 1 עד 4 לבחירת תשובה, Enter לשאלה הבאה.</p></div></section>
+<section id="v-terms" hidden><input type="search" id="srch" placeholder="חיפוש מושג" aria-label="חיפוש מושג"><div id="tl"></div></section>
+<style>
+/* exam-style practice: ovule diagram and yes/no table */
+.ovw{display:grid;gap:14px;margin-top:8px}.ov{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);max-width:460px;width:100%;margin:auto}
+.ov .pin circle{stroke-width:7}.ov .pin line{stroke-width:6}.ov .pin text{font-size:58px}.ov .pin.cur circle{fill:var(--lime)}
+.bank{border:0;padding:0;margin:0 0 14px}.bank legend{font-weight:700;padding:0 0 8px}.bank div{display:flex;flex-wrap:wrap;gap:8px}
+.bank button{background:var(--card);border:2px solid transparent;border-radius:14px;padding:6px 14px;font-weight:500}.bank button[aria-pressed=true]{background:var(--deep);color:#fff}
+.bank button:disabled{cursor:default}.bank button.ok{background:#bfe8c8;color:#0b4a22;border-color:#0a7a57}.bank button.no{background:#f8c8c1;color:#7d1a10;text-decoration:line-through}
+.pp{margin-top:10px;align-items:center}.pp button{min-width:64px;direction:ltr}
+.yn{margin:14px 0}.yh,.yr>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.yh{position:sticky;top:0;z-index:4;background:var(--deep);color:#fff;border-radius:12px;padding:8px 6px;font-size:13px;font-weight:700;line-height:1.25;text-align:center;align-items:center}.yh>i{display:none}
+.yr{padding:12px 0;border-bottom:1px solid var(--line)}.yr p{font-weight:700;margin-bottom:8px;line-height:1.35}
+.yr button{background:var(--card);border-radius:10px;font-weight:700;padding:4px 2px;line-height:1.2}
+.yr .ok{background:#bfe8c8;color:#0b4a22}.yr .no{background:#f8c8c1;color:#7d1a10}.yr .em{background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}.yr button small{display:block;font-size:13px;font-weight:500}
+.kb{display:none}
+@media(min-width:760px){.ovw{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}.ov{margin:0 auto}
+.yh{grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));font-size:15px;padding:10px 0}.yh>i{display:block;font-style:normal}
+.yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:6px;padding:7px 0}.yr p{margin:0}}
+/* computer layout: side menu, wider content, side-by-side views */
+@media(min-width:1000px){
+body{padding-bottom:40px;padding-inline-start:190px}
+main,header>div,.tog>div{max-width:1240px}main{padding:0 32px}header{padding:26px 32px 14px}.tog{padding:8px 32px 14px}.tog>div{grid-template-columns:140px 220px 220px}
+nav{inset:0 0 0 auto;width:190px;flex-direction:column;justify-content:flex-start;gap:4px;padding:26px 12px;background:var(--deep);border:0;border-inline-end:1px solid #ffffff22}
+nav button{flex:none;max-width:none;min-height:48px;text-align:start;padding:0 16px;border:0;border-radius:12px;font-size:17px;color:#cfe3d3}nav button[aria-current=page]{background:var(--lime);color:#12301f}
+#grid{gap:18px;margin-top:20px}#run{padding:18px 24px}
+#v-group .two{gap:36px}#v-group .two:has(#pic){grid-template-rows:auto auto 1fr;row-gap:12px}.two>div:has(>#pic){display:contents}#v-group .pic{grid-area:1/1/4/2;width:100%;max-width:max(360px,calc(100vh - 250px));margin:0 auto}#info{grid-area:1/2;margin:0}#parts{grid-area:2/2}#find{grid-area:3/2;place-self:start}
+#facts{grid-template-columns:repeat(3,1fr);gap:0 32px}
+#v-topics,#v-terms{padding-top:8px}#tps{max-width:520px}.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0}.cmp button{background:var(--card);border:0;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;justify-content:flex-start}
+#v-cards,.qw{max-width:820px}.fc{min-height:380px;font-size:20px}.fc b{font-size:40px}.fc span{max-width:60ch;margin:auto}
+#v-quiz .q{font-size:26px}.qw .opts{grid-template-columns:1fr 1fr}
+#tl{columns:2;column-gap:40px}#tl details{break-inside:avoid}
+.sd{padding:36px 32px}.sd>div{max-width:980px}.sd h2{font-size:38px}.sd li{font-size:18px}.sd .pic{float:inline-start;width:380px;max-width:none;margin:0;margin-inline-end:36px}.sd .cap{float:inline-start;clear:inline-start;width:380px}.sd .cap~*{display:flow-root;margin-top:0}.sd .cap~*+*{margin-top:14px}.sd table{font-size:18px}.sd h3{font-size:21px}.sf{grid-template-columns:200px 320px;justify-content:center}
+}
+@media(hover:hover) and (pointer:fine){#grid button,.opts button,.bank button,.yr button,.tf,.parts button,.chips button{transition:box-shadow .15s}#grid button:hover,.opts button:hover,.bank button:hover:enabled,.yr button:hover:enabled,.tf:hover,.parts button:hover,.chips button:hover{box-shadow:0 0 0 2px var(--Gb)}
+.kb{display:block;margin-top:16px}nav button:not([aria-current]):hover{background:#ffffff1c}}
+@media(hover:hover) and (pointer:fine) and (max-width:999px){nav button:not([aria-current]):hover{background:var(--card)}}
+</style>
+</main>
+<nav id="nav"><button data-v="home">בית</button><button data-v="topics">נושאים</button><button data-v="cards">כרטיסיות</button><button data-v="quiz">בוחן</button><button data-v="terms">מושגים</button></nav>
+<script>
+{
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('land-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('land-'+k,JSON.stringify(v))}catch{}}};
+/* ---------- drawing helpers ---------- */
+const G=s=>`<g class="G">${s}</g>`,S=s=>`<g class="S">${s}</g>`,E=s=>`<g class="E">${s}</g>`;
+const P=(d,f='none',s='none',w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C=(x,y,r,f,s='none',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const O=(x,y,a,b,f,s='none',w=2,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${s}" stroke-width="${w}" transform="rotate(${r} ${x} ${y})"/>`;
+const R=(x,y,w,h,f,s='none',r=0,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const leaf=(x,y,l,a,w,f,s='#1f5f2c')=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q${l*.45} ${-w} ${l} 0Q${l*.45} ${w} 0 0Z" fill="${f}" stroke="${s}" stroke-width="1"/>`;
+const dots=(x,y,a,b,n,r,f,s='none')=>Array.from({length:n},(_,i)=>{const t=i*2.4,q=Math.sqrt((i+.5)/n);return C((x+a*q*Math.cos(t)).toFixed(1),(y+b*q*Math.sin(t)).toFixed(1),r,f,s,1)}).join('');
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const sperm=(x,y,a,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${P('M0 0q12 -10 22 -3t20 -4M0 2q12 10 22 4t20 5','none','#275d9c',2)}${O(-4,1,10,5.5,'#3b82c4','#1d4e80',1.5)}</g>`;
+const soil=y=>E(R(0,y,400,400-y,'#c4a27e')+P(`M0 ${y}H400`,'none','#8a6845',4)+rep(16,i=>C((i*67)%400,y+18+(i*37)%(380-y),2.5,'#a07d58')));
+const roots=(x,y,c='#7a5230',k=1)=>rep(5,i=>P(`M${x+(i-2)*5} ${y}q${(i-2)*9*k} ${20*k} ${(i-2)*13*k} ${(44-Math.abs(i-2)*6)*k}`,'none',c,2.5));
+const heart=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M0 -34C-20 -84 -105 -70 -100 0C-95 55 -40 90 0 100C40 90 95 55 100 0C105 -70 20 -84 0 -34Z','#7cc35a','#2f7d3b',3)}</g>`;
+/* ---------- scenes ---------- */
+const thal=(d,x)=>`<g transform="translate(${x} 0)">${P(d,'#4f9d45','#24652f',3)}${P('M12 300Q90 284 160 299','none','#9bd06f',3)}</g>`;
+const TH='M4 304Q-4 276 34 274Q52 256 84 270Q120 254 140 274Q178 276 168 306Q130 322 86 312Q40 324 4 304Z';
+const moss=(x,b,h)=>rep(Math.floor(h/11),i=>leaf(x,b-i*11,30-i*.6,-28,8,i%2?'#6bb24f':'#4f9d45')+leaf(x,b-i*11,30-i*.6,208,8,i%2?'#4f9d45':'#6bb24f'))+leaf(x,b-h,26,-90,8,'#8cc75f');
+const frond=(x,y,n,a,sori)=>`<g transform="translate(${x} ${y}) rotate(${a})">`+P(`M0 0Q6 ${-n*9} 0 ${-n*17}`,'none','#5c7a34',4)+rep(n-2,i=>{const l=62*Math.sin(Math.PI*(.22+.78*(i+1)/n)),Y=-(i+2)*16.5;return leaf(2,Y,l,-18,9,'#55a347')+leaf(2,Y,l,198,9,'#469240')+(sori&&l>18?rep(3,j=>C(2+l*(.25+j*.2),Y-l*(.08+j*.065),3.2,'#a4501c')+C(2-l*(.25+j*.2),Y-l*(.08+j*.065),3.2,'#a4501c')):'')})+'</g>';
+const strob=(L,Rr)=>{let s=P('M190 385V60Q200 40 210 60V385Z','#a9b85a','#5f7030'),g='';for(let i=0;i<5;i++){const y=130+i*56;for(const d of[-1,1]){const m=d<0?L:Rr,X=200+d*10;s+=P(`M${X} ${y+4}Q${X+d*70} ${y+18} ${X+d*122} ${y-46}Q${X+d*76} ${y-4} ${X} ${y-8}Z`,'#7fae4c','#41702b');s+=O(X+d*42,y-18,27,19,m=='M'?'#f3d9a0':'#f6e39a','#a8651e',2.5);g+=m=='M'?[[-10,-6],[10,-6],[-10,7],[10,7]].map(q=>C(X+d*42+q[0],y-18+q[1],7,'#5aa06f','#1f5f3c',1.5)).join(''):dots(X+d*42,y-18,20,13,20,2.3,'#2b8a5f')}}return S(s)+G(g)};
+const micro=(x,y,h,n,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})">`+P(`M0 0V${-h}`,'none','#5c7a34',7)+rep(n,i=>leaf(0,-i*h/n-3,19,-50,4,'#5aa548')+leaf(0,-i*h/n-3,19,230,4,'#469240'))+'</g>';
+const cone=(x,y,h,w=9,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})">`+P(`M${-w} 0V${-h+w}Q0 ${-h-w} ${w} ${-h+w}V0Z`,'#e3c25a','#8f6a1c')+rep(Math.floor(h/9)-1,i=>P(`M${-w} ${-5-i*9}l${w} 5l${w} -5`,'none','#8f6a1c',1.5))+'</g>';
+const needles=(x,y,a)=>rep(9,i=>P(`M${x} ${y}l${(62*Math.cos((a+(i-4)*11)*Math.PI/180)).toFixed(1)} ${(62*Math.sin((a+(i-4)*11)*Math.PI/180)).toFixed(1)}`,'none',i%2?'#2f7d4a':'#48985a',3));
+const pollen=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${O(-60,-28,42,34,'#f7e9b8','#b88a1e',4,-25)}${O(60,-28,42,34,'#f7e9b8','#b88a1e',4,25)}${O(0,0,66,54,'#f2cf62','#8d6410',7)}${O(0,0,56,44,'#fdf0bd','#d8a93a',3)}`;
+const organs=()=>G(P('M112 330V370','none','#4f9d45',16)+O(112,235,58,98,'#a9d77e','#2f7d3b',4)+rep(22,i=>{const t=i/22*6.283;return P(`M${(112+46*Math.cos(t)).toFixed(1)} ${(235+84*Math.sin(t)).toFixed(1)}L${(112+58*Math.cos(t)).toFixed(1)} ${(235+98*Math.sin(t)).toFixed(1)}`,'none','#2f7d3b',2)})+O(112,235,45,83,'#dceefa','#2f7d3b',2)+dots(112,235,36,72,46,5,'#3b82c4','#1d4e80'))+E(P('M96 128C110 30 270 20 292 92C300 118 278 128 262 108C220 70 160 90 130 134Z','#a9d8f2','#5ba6cf',2))+G(sperm(140,92,200)+sperm(190,68,185)+sperm(243,76,195))+G(P('M288 372Q236 340 252 285Q262 255 268 235V120H308V235Q314 255 324 285Q340 340 288 372Z','#a9d77e','#2f7d3b',4)+P('M280 122V240Q264 270 262 296Q260 330 288 340Q316 330 314 296Q312 270 296 240V122Z','#e6f5d8','#2f7d3b',2)+rep(5,i=>P(`M268 ${140+i*20}H280M296 ${140+i*20}H308`,'none','#2f7d3b',2))+C(288,304,20,'#f2b63c','#96610b',3)+C(288,304,7,'#96610b'));
+const SC={
+liver:()=>soil(312)+G(rep(9,i=>P(`M${42+i*14} 308q-3 24 ${i%2?5:-5} 46`,'none','#8a7a50',2)+P(`M${238+i*14} 308q-3 24 ${i%2?5:-5} 46`,'none','#8a7a50',2))+thal(TH,18)+thal(TH,214)
+ +P('M64 282V178','none','#6bb24f',8)+P('M22 172Q64 146 106 172Q98 186 86 180Q76 190 64 181Q52 190 42 180Q30 186 22 172Z','#7cc35a','#24652f',3)
+ +P('M128 262Q126 288 146 288Q166 288 164 262Z','#7cc35a','#24652f',3)+O(146,262,18,6,'#2d6e36','#24652f')+C(138,260,5,'#b7e08a','#24652f',1)+C(148,257,5,'#b7e08a','#24652f',1)+C(156,261,5,'#b7e08a','#24652f',1)
+ +P('M300 282V140','none','#6bb24f',8))
+ +S([-34,-13,13,34].map(d=>P(`M${300+d} 128V152`,'none','#c98a3a',4)+O(300+d,164,8,13,'#d9772b','#8b3f0c')).join(''))
+ +G(rep(7,i=>{const a=(200+i*23.3-10)*Math.PI/180;return P(`M300 122Q${300+40*Math.cos(a)} ${108+34*Math.sin(a)} ${300+66*Math.cos(a)} ${132+44*Math.sin(a)+(Math.abs(i-3)*6)}`,'none','#24652f',12)+P(`M300 122Q${300+40*Math.cos(a)} ${108+34*Math.sin(a)} ${300+66*Math.cos(a)} ${132+44*Math.sin(a)+(Math.abs(i-3)*6)}`,'none','#7cc35a',8)})),
+cross:()=>G(R(10,96,380,84,'#eef9f3')+rep(3,i=>rep(7,j=>{const x=34+i*128+j*12.5;return P(`M${x} 178V${126+(j%3)*9}`,'none','#2f7d3b',9)+rep(3,k=>C(x,168-k*14,2.4,'#b7e08a'))}))
+ +[10,138,266,384].map(x=>R(x-2,96,10,84,'#a9d77e','#2f7d3b',2)).join('')
+ +[[10,58],[98,88],[226,88],[354,36]].map(([x,w])=>R(x,76,w,20,'#c8e6a4','#2f7d3b',4)).join('')+[[68,30],[186,40],[314,40]].map(([x,w])=>P(`M${x} 70q8 14 2 32M${x+w} 70q-8 14 -2 32`,'none','#2f7d3b',5)).join('')
+ +P('M8 72H64M102 72H182M230 72H310M358 72H392','none','#e0b83a',5)
+ +rep(3,r=>rep(8,i=>R(10+i*48-(r%2)*20+(r%2?10:0),180+r*36,46,34,'#f0f3d2','#7a9a4a',10)))+R(8,288,384,14,'#c8e6a4','#2f7d3b',4)
+ +rep(8,i=>P(`M${40+i*44} 302q-6 34 ${i%2?6:-6} 74`,'none','#8a7a50',4))+[90,222,330].map(x=>P(`M${x} 302q-6 34 24 46q12 -22 2 -46Z`,'#9a5a8c','#5e2f55')+P(`M${x+8} 304v26M${x+16} 304v34`,'none','#5e2f55',1)).join('')),
+organs,
+moss:()=>soil(330)+G([110,200,285].map((x,i)=>roots(x,328,'#8a7a50',.9)+P(`M${x} 330V${[230,205,240][i]}`,'none','#3c7a35',6)+moss(x,326,[98,122,88][i])).join(''))
+ +S(P('M200 212Q198 130 214 66','none','#b5561d',5)+O(220,56,14,25,'#d9772b','#8b3f0c',2.5,14)+O(200,212,6,11,'#8b3f0c')+P('M110 234Q106 170 96 120','none','#b5561d',5)+O(93,108,12,22,'#d9772b','#8b3f0c',2.5,-10))
+ +G(P('M203 56Q212 14 238 8Q246 30 239 62Q222 48 203 56Z','#cbb27a','#6f5a2a',2.5)),
+capsule:()=>S(P('M200 392V318','none','#b5561d',16)+P('M178 322Q132 296 130 226Q130 168 152 146H248Q270 168 270 226Q268 296 222 322Z','#e58d45','#8b3f0c',4)+P('M190 312Q150 286 150 226Q150 180 166 160H234Q250 180 250 226Q250 286 210 312Z','#f9d6b0','#8b3f0c',2)+P('M194 306V166H206V306Z','#e9a86c','#8b3f0c',2)+rep(9,i=>P(`M${156+i*10.4} 146l5 -24l5 24Z`,'#c8411b','#7a2208',1.5))+P('M150 104Q200 58 250 104Q200 118 150 104Z','#d9772b','#8b3f0c',3)+[[136,270],[133,215]].map(([x,y])=>O(x,y,4,9,'#8b3f0c')).join(''))+G(dots(172,226,14,50,24,4,'#3f9e6d','#1f5f3c')+dots(229,226,14,50,24,4,'#3f9e6d','#1f5f3c')+P('M156 78Q178 20 204 6Q236 26 246 80Q200 52 156 78Z','#cbb27a','#6f5a2a',3)+[[120,120],[98,96],[286,118],[308,92],[290,70]].map(([x,y])=>C(x,y,4,'#3f9e6d','#1f5f3c')).join('')),
+fern:()=>soil(300)+S(frond(165,300,15,-32)+frond(180,300,17,2,1)+frond(195,300,14,34)+P('M152 300Q132 262 140 238Q146 214 166 220Q178 230 166 240Q156 242 156 232','none','#6f9a3c',7)+P('M70 322Q180 300 262 320','none','#7a5230',20)+rep(5,i=>roots(90+i*38,328,'#7a5230',.75)))+G(heart(338,276,.3)+rep(4,i=>P(`M${329+i*6} 300v16`,'none','#8a7a50',1.5))),
+sorus:()=>S(leaf(14,92,214,-3,56,'#7cbb5c')+P('M16 92Q110 88 224 82','none','#3c7a35',3)+rep(4,i=>dots(58+i*36,70+i*1,11,8,9,4.5,'#b5561d','#7a2f0c')+dots(58+i*36,108-i*3,11,8,9,4.5,'#b5561d','#7a2f0c')))+E(P('M190 116Q240 130 250 170','none','#12301f',2)+P('M250 170l-9 -6M250 170l3 -11','none','#12301f',2))
+ +S(P('M216 392Q206 350 226 318','none','#b98a4a',16)+C(240,250,72,'#f6d9a4','#a8651e',3)+rep(15,i=>{const a=(105+i*15)*Math.PI/180,b=a+.24,q=(r,t)=>`${(240+r*Math.cos(t)).toFixed(1)} ${(250+r*Math.sin(t)).toFixed(1)}`;return P(`M${q(60,a)}L${q(84,a)}L${q(84,b)}L${q(60,b)}Z`,'#c9702a','#6e2f08',3)}))+G(dots(246,256,44,42,20,6.5,'#3f9e6d','#1f5f3c')+[[330,264],[348,236],[356,290],[374,262],[340,318]].map(([x,y])=>C(x,y,6.5,'#3f9e6d','#1f5f3c')).join('')),
+proth:()=>G(rep(12,i=>P(`M${150+i*9} ${300+Math.sin(i/11*3.14)*30}q${(i-6)*3} 30 ${(i-6)*5} 62`,'none','#8a7a50',2.5))+heart(200,190,1.62)+[[190,176],[210,190],[188,206],[212,220]].map(([x,y])=>P(`M${x-9} ${y+12}Q${x-10} ${y} ${x-4} ${y-5}V${y-16}H${x+4}V${y-5}Q${x+10} ${y} ${x+9} ${y+12}Z`,'#dff0c4','#24652f',2)+C(x,y+5,4.5,'#f2b63c','#96610b',1)).join('')+[[150,278],[176,300],[206,308],[234,292],[256,270],[204,280]].map(([x,y])=>C(x,y,10,'#dceefa','#24652f',2)+dots(x,y,6,6,7,1.8,'#3b82c4')).join('')+sperm(272,240,40,.7)+sperm(140,240,140,.7))+S(P('M212 184Q226 110 238 60','none','#b5561d',6)+[-1,1].map(d=>rep(3,i=>leaf(230+i*2,96-i*16,30,d<0?205:-25,8,'#e9964f','#8b3f0c'))).join('')+leaf(238,62,26,-80,9,'#e9964f','#8b3f0c')+P('M212 186Q226 210 240 232','none','#b98a4a',4)),
+equi:()=>soil(320)+S(P('M60 350H300','none','#5a3a1e',14)+roots(110,354,'#7a5230',.7)+roots(220,354,'#7a5230',.7)
+ +P('M130 350V128','none','#c9a56a',16)+rep(5,i=>P(`M121 ${308-i*42}l3 -18l4 14l3 -16l4 16l4 -14l1 18Z`,'#5a3a1e','#3b2410',1))+O(130,88,19,42,'#e3c25a','#8f6a1c',3)+rep(5,r=>rep(3,c=>C(118+c*12,62+r*13,5,'#c98a2a','#7a4f10',1)))
+ +P('M250 350V52','none','#4f9d45',11)+rep(6,i=>P(`M243 ${302-i*42}h14`,'none','#1f4f2a',5)+[-1,1].map(d=>[0,1,2].map(k=>P(`M250 ${302-i*42}Q${250+d*(34-i*3)} ${300-i*42-k*7} ${250+d*(68-i*7-k*7)} ${276-i*42-k*13}`,'none',k%2?'#6bb24f':'#3f8a3c',3.5)).join('')).join('')))
+ +G(rep(4,i=>leaf(344+i*7,320,26,-120+i*24,7,'#7cc35a'))+P('M350 322v12M360 322v12','none','#8a7a50',2)),
+lyco:()=>soil(290)+S(P('M20 288Q150 276 300 288','none','#5c7a34',10)+rep(17,i=>leaf(28+i*16,284,15,-65+(i%2)*-50,4,'#5aa548'))+micro(75,284,110,14,-6)+micro(150,282,140,17,2)+micro(228,284,118,14,8)+P('M155 145L143 118M155 145L170 116','none','#8a9a4a',5)+cone(142,120,74,10,-5)+cone(171,118,74,10,6)+cone(245,168,70,10,8)+roots(100,292)+roots(210,292))+G(P('M318 372Q296 352 312 334Q318 322 334 330Q350 316 364 332Q382 346 364 360Q344 382 318 372Z','#e9dcc0','#8f7a4c',3)+rep(5,i=>P(`M${316+i*11} 370q-4 8 ${i*3-6} 18`,'none','#b7a27a',1.5))),
+strobL:()=>strob('m','m'),
+under:()=>soil(90)+G(P('M92 300Q40 252 88 196Q96 150 150 172Q190 128 232 166Q296 146 304 206Q352 262 296 304Q250 348 196 322Q136 346 92 300Z','#efe3c8','#8f7a4c',4)+P('M106 288Q80 250 116 214Q160 190 200 196Q250 186 280 218Q306 254 280 286Q240 316 196 300Q140 316 106 288Z','none','#cdb98d',2)
+ +[[128,192],[158,184]].map(([x,y])=>C(x,y,13,'#dceefa','#8f7a4c',2)+dots(x,y,8,8,9,2,'#3b82c4')).join('')+[[236,184],[266,192]].map(([x,y])=>P(`M${x-10} ${y+16}Q${x-11} ${y} ${x-4} ${y-6}V${y-22}H${x+4}V${y-6}Q${x+11} ${y} ${x+10} ${y+16}Z`,'#fff7e2','#8f7a4c',2)+C(x,y+7,5,'#f2b63c','#96610b',1)).join(''))
+ +E(rep(9,i=>P(`M${70+i*32} ${300+(i%3)*8}q${i%2?18:-18} 24 ${i%2?-6:8} 48t${i%2?14:-12} 30`,'none','#7c3f8c',2.5)+P(`M${90+i*24} ${290-(i%3)*8}q8 -14 ${i%2?14:-8} -28`,'none','#7c3f8c',2)))
+ +S(P('M200 176Q198 120 200 44','none','#b5561d',7)+rep(8,i=>leaf(200,140-i*12,20,-40,5,'#e9964f','#8b3f0c')+leaf(200,140-i*12,20,220,5,'#e9964f','#8b3f0c'))+P('M200 176Q176 200 186 232','none','#b98a4a',4)),
+sela:()=>soil(318)+S([[200,316,200,190],[200,250,120,170],[200,240,285,160],[200,190,165,110],[200,190,240,100],[120,170,78,112],[285,160,330,104]].map(([a,b,c,d])=>{const an=Math.atan2(d-b,c-a)*180/Math.PI,l=Math.hypot(c-a,d-b),n=Math.floor(l/9);return P(`M${a} ${b}L${c} ${d}`,'none','#5c7a34',5)+rep(n,i=>{const x=a+(c-a)*i/n,y=b+(d-b)*i/n;return leaf(x,y,17,an-48,5,'#6bb24f')+leaf(x,y,17,an+48,5,'#4f9d45')})}).join('')+cone(165,112,66,9,-14)+cone(240,102,66,9,14)+cone(78,114,58,8,-28)+cone(330,106,58,8,28)+P('M200 262Q150 284 150 326M200 270Q256 288 252 326','none','#a98455',4)+roots(150,322,'#7a5230',.7)+roots(252,322,'#7a5230',.7)+roots(200,318,'#7a5230',.8))
+ +G(C(345,298,15,'#5aa06f','#1f5f3c',4)+P('M338 288l7 9l7 -9','none','#fff',2.5)+C(60,302,6,'#2b8a5f','#1f5f3c')+C(78,306,6,'#2b8a5f','#1f5f3c')),
+strobS:()=>strob('M','m'),
+endo:()=>G(C(98,250,66,'#e3a83e','#6e4408',5)+C(98,250,56,'#fdf0bd','#d8a93a',3)+C(98,250,46,'#dceefa','#4f7fa8',2)+sperm(92,232,20,.75)+sperm(110,250,160,.75)+sperm(88,268,30,.75)+E(P('M130 184Q180 78 268 96','none','#a9d8f2',26))+sperm(162,142,130,.8)+sperm(214,104,160,.8)
+ +P('M188 262A92 92 0 0 0 372 262A92 92 0 0 0 322 178L280 204L238 178A92 92 0 0 0 188 262Z','#e3a83e','#6e4408',5)+P('M200 262A80 80 0 0 0 360 262A80 80 0 0 0 324 194L280 190L236 194A80 80 0 0 0 200 262Z','#c4e39a','#d8a93a',3)+rep(4,i=>P(`M${206+i*4} ${232+i*26}H${354-i*4}`,'none','#5b9a45',1.5))+rep(6,i=>P(`M${222+i*23} 205V320`,'none','#5b9a45',1.5))
+ +[[256,196],[304,196]].map(([x,y])=>P(`M${x-13} ${y+34}Q${x-15} ${y+12} ${x-6} ${y+4}V${y-14}H${x+6}V${y+4}Q${x+15} ${y+12} ${x+13} ${y+34}Z`,'#f2fae6','#24652f',2.5)+C(x,y+21,8,'#f2b63c','#96610b',2)).join('')),
+pine:()=>S(P('M0 96Q170 90 330 150','none','#7a5230',18)+P('M150 100Q190 170 200 214','none','#7a5230',12)+[[40,88,-110],[90,88,-80],[150,90,-95],[215,98,-70],[280,122,-60],[330,150,10],[326,152,60],[60,104,80],[250,120,85]].map(q=>needles(...q)).join('')
+ +[[96,128],[116,134],[76,126],[106,150],[86,148]].map(([x,y])=>O(x,y,10,20,'#eebf4c','#9a6a12',2,12)).join('')
+ +O(205,288,62,82,'#8a5a2e','#4d2c10',3)+rep(6,r=>rep(5,c=>{const y=226+r*24,x=205+(c-2)*25+(r%2)*12,ok=((x-205)/62)**2+((y-288)/82)**2<.85;return ok?P(`M${x-14} ${y}Q${x} ${y+24} ${x+14} ${y}Q${x} ${y-10} ${x-14} ${y}Z`,'#b67b42','#4d2c10',2):''})))
+ +E(P('M246 300L288 300','none','#12301f',2))+S(C(336,300,50,'#fff','#12301f',2)+O(336,300,34,40,'#d9a066','#7a4a1a',3)+O(336,302,24,30,'#f4cfa0','#7a4a1a',2))+G(O(336,308,14,19,'#4fae7c','#1f5f3c',2)+[[40,196],[70,218],[34,244],[96,212],[64,262]].map(([x,y])=>pollen(x,y,.16)+'</g>').join('')),
+grain:()=>G(pollen(200,215,1.55)+C(-22,2,17,'#8fc7e8','#1d4e80',3)+C(-22,2,7,'#1d4e80')+C(22,-6,10,'#e79b5a','#8b3f0c',3)+P('M-50 0','none')+'</g>'),
+ovule:()=>S(P('M60 392H340L322 336H78Z','#b67b42','#4d2c10',3)+P('M176 52Q74 86 74 220Q74 336 200 352Q326 336 326 220Q326 86 224 52L214 92Q282 122 286 214Q286 310 200 316Q114 310 114 214Q118 122 186 92Z','#d9a066','#7a4a1a',4)+P('M200 108Q284 126 284 214Q284 312 200 314Q116 312 116 214Q116 126 200 108Z','#f8dfbd','#a8713a',3)+dots(200,150,46,22,16,5,'#f2cba0','#c99a62'))
+ +G(O(200,240,60,62,'#8fd0a4','#1f6b45',4)+[[176,204],[224,204]].map(([x,y])=>P(`M${x-13} ${y+26}Q${x-16} ${y} ${x} ${y-10}Q${x+16} ${y} ${x+13} ${y+26}Z`,'#e9f8ec','#1f6b45',2.5)+C(x,y+12,9,'#f2b63c','#96610b',2)).join('')+rep(3,i=>P(`M${156+i*4} ${250+i*18}H${244-i*4}`,'none','#5faf82',1.5))
+ +P('M196 82Q206 120 190 150Q176 172 178 198','none','#c79a1c',11)+P('M196 82Q206 120 190 150Q176 172 178 198','none','#fbe48c',7)+C(182,176,4,'#c2410c')+C(187,162,4,'#c2410c')+pollen(200,66,.24)+'</g>'),
+seed:()=>S(P('M150 332Q80 250 112 140Q150 50 200 40Q250 50 288 140Q320 250 250 332Q200 372 150 332Z','#a8713a','#4d2c10',5))+G(P('M160 314Q104 246 132 152Q160 80 200 70Q240 80 268 152Q296 246 240 314Q200 342 160 314Z','#cdeccf','#1f6b45',3)+dots(200,220,62,96,60,3.5,'#9fd3a8'))+S(P('M186 282Q180 220 186 178H214Q220 220 214 282Q200 304 186 282Z','#ee9550','#8b3f0c',3)+[-26,-13,0,13,26].map(d=>P(`M${200+d/3} 182Q${200+d} 160 ${200+d*1.2} 120`,'none','#8b3f0c',11)+P(`M${200+d/3} 182Q${200+d} 160 ${200+d*1.2} 120`,'none','#ee9550',7)).join(''))
+};
+/* ---------- terms: name, english, ploidy, definition ---------- */
+const T={
+thallus:['תאלוס','Thallus','n','גוף צמח שטוח, בלי שורש, גבעול ועלה אמיתיים. זה הגמטופיט, הדור הדומיננטי והפוטוסינתטי.'],
+gcup:['גביעית גמה','Gemma cup','n','מבנה דמוי גביע על פני התאלוס, ובו הגמות.'],
+gemma:['גמה','Gemma','n','גופיף רבייה וגטטיבי רב-תאי. ניתק בעזרת טיפות גשם וצומח לתאלוס זהה גנטית.'],
+rhiz:['ריזואידים','Rhizoids','n','שלוחות דמויות שערות לעיגון ולספיגה חלקית. בטחבי כבד הן חד-תאיות. אינם שורשים.'],
+antst:['מבנה נישא זכרי','Antheridiophore','n','ענף זקוף על התאלוס שנושא את האנתרידיה.'],
+arcst:['מבנה נישא נקבי','Archegoniophore','n','ענף זקוף על התאלוס שנושא את הארכגוניה. לאחר ההפריה הספורופיט מתפתח כאן.'],
+lsp:['ספורופיט של טחבי כבד','Sporophyte','2n','מתפתח בתוך הארכגוניום, תלוי בגמטופיט לתזונה ומייצר נבגים (n) במיוזה.'],
+cut:['קוטיקולה','Cuticle','','שכבה שומנית-שעוותית שמצפה את פני הצמח ומפחיתה איבוד מים.'],
+pore:['פיה','Pore','','פתח לחילוף גזים. בטחבי כבד הפיה קבועה ופתוחה תמיד, ללא תאי סגירה.'],
+air:['חלל אוויר','Air chamber','','מרווח שמאפשר דיפוזיה יעילה של גזים אל הרקמה הפוטוסינתטית.'],
+photo:['עמודות תאים פוטוסינתטיים','Photosynthetic cells','n','תאים עשירים בכלורופלסטים בתוך חללי האוויר.'],
+stor:['תאי אגירה','Storage cells','n','תאים חסרי כלורופלסטים בחלק התחתון של התאלוס.'],
+scale:['קשקשים','Scales','n','מבנים רב-תאיים בצד התחתון. עוזרים בשמירת לחות ובהגנה.'],
+anth:['אנתרידיום','Antheridium','n','איבר רבייה זכרי רב-תאי, עטוף ברקמה עקרה. מייצר תאי זרע שוטניים במיטוזה.'],
+arch:['ארכגוניום','Archegonium','n','איבר רבייה נקבי רב-תאי דמוי בקבוקון, ובו תא ביצה יחיד. כאן חלה ההפריה ומתחיל העובר.'],
+sper:['תאי זרע שוטניים','Flagellated sperm','n','הגמטות הזכריות. שוחים במים חופשיים אל תא הביצה. בחשופי זרע (אורן) אין להם שוטונים.'],
+egg:['תא ביצה','Egg cell','n','הגמטה הנקבית. חסר שוטונים. לאחר הפריה הופך לזיגוטה (2n).'],
+water:['מים חופשיים','Free water','','גשם או טל. בלעדיהם תאי זרע שוטניים לא יכולים להגיע אל תא הביצה.'],
+mgam:['גמטופיט זקוף','Moss gametophyte','n','הצמח הירוק של טחבי העלים. נושא בקודקודיו אנתרידיה וארכגוניה. בלי פיוניות אמיתיות ובלי מערכת הובלה מפותחת.'],
+proto:['פרוטונמה','Protonema','n','שלב חוטי, ירוק ופוטוסינתטי, שנובט מהנבג ומצמיח ניצנים לגמטופיט הבוגר. קיים בטחבי עלים.'],
+foot:['רגל','Foot','2n','בסיס הספורופיט, שמחובר לגמטופיט וניזון ממנו.'],
+seta:['גבעולון','Seta','2n','נושא את קופסת הנבגים לגובה.'],
+caps:['קופסת נבגים','Capsule','2n','המנבג של טחבי העלים. תאים ספורוגניים בתוכה עוברים מיוזה. בדופן שלה עשויות להיות פיוניות אמיתיות.'],
+caly:['קליפטרה','Calyptra','n','כיפה הפלואידית שמכסה את הקופסה, שריד של דופן הארכגוניום. שימו לב: n, על גבי ספורופיט 2n.'],
+oper:['אופרקולום','Operculum','2n','מכסה הקופסה. נושר כשהנבגים בשלים.'],
+peri:['פריסטום','Peristome','2n','טבעת שיניים היגרוסקופיות שמווסתת את שחרור הנבגים לפי הלחות.'],
+stoma:['פיונית','Stoma','2n','שני תאי סגירה שנפתחים ונסגרים באופן מבוקר, לחילוף גזים.'],
+spor:['תאים ספורוגניים','Sporogenous cells','2n','תאים דיפלואידיים במנבג שעוברים מיוזה ויוצרים נבגים (n).'],
+spore:['נבגים','Spores','n','תוצרי המיוזה. נובטים לגמטופיט. עמידים בפיזור ברוח.'],
+fronds:['עלה שרך','Frond','2n','עלה גדול ופוטוסינתטי של הספורופיט הדומיננטי.'],
+sorus:['צבר מנבגים','Sorus (Sori)','2n','קבוצת מנבגים, לרוב בצד התחתון של עלה השרך.'],
+rhizome:['קנה שורש','Rhizome','2n','גבעול תת-קרקעי. בשרכים זה לרוב הגבעול של הספורופיט.'],
+root:['שורשים','Roots','2n','איברי אחיזה וספיגה אמיתיים, עם רקמות הובלה. יש רק לספורופיט של הצמחים הווסקולריים.'],
+sang:['מנבג (ספורנגיום)','Sporangium','2n','המבנה שבתוכו מתרחשת המיוזה ונוצרים הנבגים.'],
+annu:['אנולוס','Annulus','2n','שורת תאים עם דפנות מעובות על דופן המנבג. בהתייבשות נמתחת וקורעת אותו, ואז חוזרת כקפיץ ומעיפה את הנבגים.'],
+proth:['פרותליון','Prothallus','n','הגמטופיט של השרכים: זעיר, שטוח, דמוי לב, עצמאי, פוטוסינתטי ודו-מיני.'],
+young:['ספורופיט צעיר','Young sporophyte','2n','צומח מהארכגוניום. ניזון תחילה מהגמטופיט, עד שהוא מתבסס כצמח עצמאי.'],
+sphyll:['ספורופיל','Sporophyll','2n','עלה מתמחה שנושא מנבגים.'],
+estem:['גבעול מפורק','Jointed stem','2n','גבעול מצולע ומחולק לפרקים. מאפיין את השבטבטים.'],
+ewh:['עלים בדורים','Whorled leaves','2n','עלים זעירים שמסודרים במעגל סביב כל פרק.'],
+strobi:['אצטרובל','Strobilus','2n','מבנה רבייה צפוף: ציר מרכזי שעליו מסודרים ספורופילים.'],
+eg:['גמטופיט של שבטבט','Horsetail gametophyte','n','קטן, ירוק ועצמאי, על פני הקרקע. (השלמה מידע כללי, לא מהסיכום.)'],
+mphyl:['מיקרופילים','Microphylls','2n','עלים קטנים, מאפיינים את הליקופודיים.'],
+axis:['ציר האצטרובל','Strobilus axis','2n','הציר המרכזי שעליו יושבים הספורופילים.'],
+lg:['גמטופיט של ליקופודיום','Lycopodium gametophyte','n','דו-מיני. לרוב תת-קרקעי, חסר כלורופיל, גדל שנים וניזון ממיקוריזה. במינים אחרים ירוק ועל פני הקרקע.'],
+myc:['מיקוריזה','Mycorrhiza','','סימביוזה עם פטריות, שמזינה את הגמטופיט התת-קרקעי של ליקופודיום.'],
+misphyll:['מיקרוספורופיל','Microsporophyll','2n','ספורופיל שנושא מיקרוספורנגיום.'],
+mesphyll:['מגהספורופיל (מאקרו)','Megasporophyll','2n','ספורופיל שנושא מגהספורנגיום.'],
+misang:['מיקרוספורנגיום','Microsporangium','2n','מנבג שמייצר מיקרוספורות. בחשופי זרע: שק האבקה.'],
+mesang:['מגהספורנגיום (מאקרו)','Megasporangium','2n','מנבג שמייצר מגהספורות. בחשופי זרע: הנוצלוס.'],
+micyte:['מיקרוספורוציט','Microsporocyte','2n','תא אם במיקרוספורנגיום. עובר מיוזה ומייצר מיקרוספורות רבות.'],
+mecyte:['מגהספורוציט (מאקרו)','Megasporocyte','2n','תא אם במגהספורנגיום. עובר מיוזה ומייצר מגהספורות.'],
+mispore:['מיקרוספורה','Microspore','n','נבג קטן, רב במספר. מתפתח לגמטופיט זכרי.'],
+mespore:['מגהספורה (מאקרו)','Megaspore','n','נבג גדול. מתפתח לגמטופיט נקבי. בסלגינלה נוצרות בדרך כלל 4, ובחשופי זרע שורדת לרוב אחת.'],
+exine:['אקסינה','Exine','','שכבה חיצונית קשיחה של דופן הנבג או גרגר האבקה, עשירה בספורופולנין. באורן יוצרת לעיתים כנפי אוויר.'],
+intine:['אינטינה','Intine','','שכבה פנימית דקה וגמישה של הדופן.'],
+sppn:['ספורופולנין','Sporopollenin','','ביופולימר עמיד מאוד לכימיקלים, לקרינה ולהתייבשות. מרכיב חשוב של האקסינה.'],
+mg:['גמטופיט זכרי','Male gametophyte','n','מתפתח אנדוספורית, בתוך דופן המיקרוספורה. בחשופי זרע הוא גרגר האבקה.'],
+fg:['גמטופיט נקבי','Female gametophyte','n','מתפתח אנדוספורית מהמגהספורה ונושא ארכגוניה. בחשופי זרע הוא בתוך הנוצלוס ונעשה לאנדוספרם הראשוני.'],
+homo:['הומוספוריה','Homospory','','ייצור סוג נבגים אחד, שמתפתח לגמטופיט דו-מיני.'],
+hetero:['הטרוספוריה','Heterospory','','ייצור שני סוגי נבגים: מיקרוספורות (זכריות) ומגהספורות (נקביות).'],
+exo:['התפתחות אקסוספורית','Exosporic','','הגמטופיט גדל מחוץ לדופן הנבג, כצמח עצמאי.'],
+endo:['התפתחות אנדוספורית','Endosporic','','הגמטופיט מתפתח בתוך דופן הנבג ונשען על חומרי התשמורת שבו.'],
+sac:['שק אבקה','Pollen sac','2n','המיקרוספורנגיום של חשופי הזרע, באצטרובל הזכרי.'],
+mcone:['אצטרובל זכרי','Male cone','2n','נושא את שקי האבקה.'],
+fcone:['אצטרובל נקבי','Female cone','2n','נושא ביציות חשופות על גבי קשקשים.'],
+needle:['ענף ומחטים','Branch and needles','2n','הספורופיט הדומיננטי: עץ עצמאי ופוטוסינתטי.'],
+pol:['גרגר אבקה','Pollen grain','n','הגמטופיט הזכרי של חשופי הזרע, עטוף באקסינה ובאינטינה. מופץ ברוח.'],
+wing:['כנפי אוויר','Air bladders','','הרחבות של האקסינה שעוזרות לפיזור ברוח.'],
+tcell:['תא נחשון','Tube cell','n','מצמיח את צינור הנחשון.'],
+gcell:['תא גנרטיבי','Generative cell','n','מתחלק ויוצר את תאי הזרע חסרי השוטונים.'],
+tube:['נחשון אבקה','Pollen tube','n','שלוחה שצומחת מתא הנחשון, דרך הנוצלוס, ומובילה את תאי הזרע אל תא הביצה בלי מים חופשיים.'],
+ovul:['ביצית','Ovule','2n','נוצלוס עטוף באינטגומנט, ובתוכו הגמטופיט הנקבי (n). לאחר ההפריה הופכת לזרע. לא לבלבל עם תא ביצה.'],
+nuc:['נוצלוס','Nucellus','2n','רקמת המגהספורנגיום שבמרכז הביצית. בתוכה מתפתח הגמטופיט הנקבי וממנה הוא ניזון.'],
+integ:['אינטגומנט','Integument','2n','מעטפת הביצית (אחת בחשופי זרע). הופכת לקליפת הזרע.'],
+mpyle:['פומה (מיקרופיל)','Micropyle','','פתח קטן באינטגומנט שדרכו נכנס גרגר האבקה או הנחשון.'],
+coat:['קליפת הזרע','Seed coat','2n','מתפתחת מהאינטגומנט, ולכן שייכת לדור ההורה.'],
+endos:['אנדוספרם ראשוני','Primary endosperm','n','רקמת ההזנה בזרע של חשופי זרע. זה הגמטופיט הנקבי עצמו.'],
+embr:['עובר','Embryo','2n','ספורופיט צעיר ורב-תאי. נוצר מהזיגוטה במבנה הנקבי, ניזון תחילה מדור ההורה ומתפתח לספורופיט בוגר.'],
+seedt:['זרע','Seed','','הביצית המופרית: קליפה (2n), אנדוספרם ראשוני (n) ועובר (2n). שלושה דורות במבנה אחד.'],
+xyl:['עצה','Xylem','2n','מובילה מים ומינרלים מהקרקע כלפי מעלה. דפנותיה מכילות ליגנין.'],
+phl:['שיפה','Phloem','2n','מובילה סוכרים ותוצרי פוטוסינתזה לכל חלקי הצמח.'],
+lig:['ליגנין','Lignin','','פולימר קשיח בדפנות העצה ותאי התמיכה. מאפשר צמיחה לגובה.']};
+/* pins: term, target x,y, label x,y */
+const V={
+liver:['הצמח','liver',[['thallus',235,296,205,250],['gcup',146,280,146,226],['gemma',148,257,186,222],['antst',64,172,64,128],['arcst',300,100,300,46],['lsp',334,166,376,196],['rhiz',98,330,98,374]]],
+cross:['חתך בתאלוס','cross',[['cut',150,71,150,32],['pore',206,76,206,32],['air',222,112,262,32],['photo',72,150,28,120],['stor',200,232,200,232],['scale',344,326,376,350],['rhiz',172,345,190,378]]],
+organs:['אברי המין','organs',[['anth',58,250,24,250],['sper',112,235,112,235],['water',252,58,300,28],['arch',322,300,368,270],['egg',288,304,368,330]]],
+moss:['הצמח','moss',[['mgam',285,280,350,250],['rhiz',285,350,350,362],['foot',200,212,256,206],['seta',201,145,160,150],['caps',222,68,272,88],['caly',232,24,284,24],['spore',93,108,40,108]]],
+capsule:['קופסת הנבגים','capsule',[['caly',180,40,110,28],['oper',240,98,330,60],['peri',240,136,352,140],['spore',229,226,340,226],['caps',262,268,340,280],['stoma',133,215,60,215],['seta',200,365,270,372]]],
+fern:['הצמח','fern',[['fronds',110,170,40,120],['sorus',212,160,290,60],['rhizome',240,318,290,350],['root',95,345,40,360],['proth',338,274,338,226]]],
+sorus:['מנבג ואנולוס','sorus',[['sorus',94,70,94,24],['annu',160,226,110,226],['sang',282,296,310,352],['spore',246,256,246,256],['sphyll',200,78,262,60]]],
+proth:['פרותליון','proth',[['proth',70,170,34,60],['arch',188,206,110,170],['egg',212,225,330,200],['anth',150,278,80,300],['sper',274,242,344,270],['rhiz',200,350,260,378],['young',236,80,300,40]]],
+equi:['הצמח','equi',[['strobi',140,80,186,40],['estem',130,220,70,200],['ewh',130,256,70,262],['rhizome',170,350,170,384],['root',220,372,262,384],['eg',354,304,356,250]]],
+lyco:['הצמח','lyco',[['strobi',176,80,226,40],['mphyl',82,220,28,180],['root',100,316,50,350],['lg',338,348,284,360]]],
+strobL:['אצטרובל בחתך','strobL',[['axis',200,56,262,30],['sphyll',310,96,360,60],['sang',268,224,372,232],['spore',148,224,28,232]]],
+under:['הגמטופיט','under',[['lg',300,250,366,220],['anth',128,192,50,150],['arch',266,186,340,150],['myc',100,330,46,370],['young',208,90,290,50]]],
+sela:['הצמח','sela',[['strobi',248,64,200,30],['mphyl',150,200,70,220],['root',150,345,90,366],['mispore',70,304,30,266],['mespore',345,298,345,250]]],
+strobS:['אצטרובל בחתך','strobS',[['mesphyll',88,96,40,60],['mesang',130,154,28,176],['mespore',148,217,28,240],['misphyll',312,96,360,60],['misang',270,154,372,176],['mispore',252,217,372,240],['axis',200,56,200,22]]],
+endo:['גמטופיט זכרי ונקבי','endo',[['exine',46,292,24,340],['intine',98,305,98,350],['mg',70,238,26,170],['sper',214,104,170,60],['fg',290,300,290,300],['arch',312,186,356,130],['egg',256,217,206,160]]],
+pine:['הצמח','pine',[['needle',160,50,200,22],['mcone',106,148,150,180],['pol',70,218,120,240],['fcone',180,330,110,350],['ovul',366,284,376,236],['fg',336,308,336,372]]],
+grain:['גרגר אבקה','grain',[['exine',226,297,280,350],['intine',160,280,120,350],['wing',84,170,40,90],['tcell',166,218,100,250],['gcell',234,206,310,250]]],
+ovule:['ביצית בחתך','ovule',[['mpyle',208,72,280,36],['pol',192,60,120,30],['integ',90,200,34,180],['nuc',240,150,350,130],['tube',197,128,70,90],['fg',200,284,200,276],['arch',236,210,362,220],['egg',176,216,34,250]]],
+seed:['זרע','seed',[['coat',106,200,44,150],['endos',160,250,44,270],['embr',206,240,350,220]]]};
+/* ---------- groups ---------- */
+const GR={
+liver:{n:'טחבי כבד',f:'Marchantia',sc:['liver','cross','organs'],fam:['liver','moss'],note:'הצמח הזכרי מצויר משמאל והנקבי מימין.',
+ cy:[['נבג','n','נבג הומוספורי נוחת ונובט מחוץ לדופן (אקסוספורי).'],['תאלוס','n','הגמטופיט הדומיננטי: עצמאי ופוטוסינתטי. יכול גם להתרבות וגטטיבית בגמות.'],['אברי מין','n','על מבנים נישאים נוצרים אנתרידיה וארכגוניה. הגמטות נוצרות במיטוזה.'],['הפריה','2n','תאי זרע שוטניים שוחים במים אל הארכגוניום. נוצרת זיגוטה.'],['עובר','2n','מתפתח בתוך הארכגוניום וניזון מהגמטופיט.'],['ספורופיט','2n','קטן ותלוי בגמטופיט.'],['מיוזה','n','תאים ספורוגניים (2n) במנבג יוצרים נבגים (n).']],
+ d:['גמטופיט (n)','אין','הומוספורי','עצמאי, פוטוסינתטי. דו-ביתי במרשנטיה: צמח זכרי וצמח נקבי*','תלוי בגמטופיט','על מבנים נישאים על גבי התאלוס','בספורופיט הקטן שמתפתח מהארכגוניום','בארכגוניום','כן, לתאי הזרע','כן','בארכגוניום. ניזון מהגמטופיט והופך לספורופיט תלוי','אקסוספורית','נבגים (n). וגטטיבית: גמות (n)','קוטיקולה, פיות קבועות, חללי אוויר, ריזואידים וקשקשים','הגמטות עטופות ברקמה עקרה; העובר מוגן וניזון בארכגוניום']},
+moss:{n:'טחבי עלים',f:'Bryophyta',sc:['moss','capsule','organs'],fam:['liver','moss'],note:'הקליפטרה היא n, אף שהיא יושבת על ספורופיט 2n. שאלה קלאסית.',
+ cy:[['נבג','n','נבג הומוספורי נובט (אקסוספורי).'],['פרוטונמה','n','חוט ירוק ופוטוסינתטי, שמצמיח ניצנים.'],['גמטופיט זקוף','n','הצמח הירוק הבוגר, הדור הדומיננטי.'],['אברי מין','n','אנתרידיה וארכגוניה בקודקודי הגמטופיט.'],['הפריה','2n','תאי הזרע שוחים במים אל הארכגוניום. נוצרת זיגוטה.'],['עובר','2n','מתפתח בארכגוניום.'],['ספורופיט','2n','רגל, גבעולון וקופסת נבגים. נשאר מחובר לגמטופיט.'],['מיוזה ופיזור','n','נוצרים נבגים. המכסה נושר והפריסטום מווסת את הפיזור לפי הלחות.']],
+ d:['גמטופיט (n)','אין','הומוספורי','עצמאי, פוטוסינתטי','תלוי בגמטופיט. בחלק מהמינים מעט פוטוסינתזה בצעירותו','בקודקודי הגמטופיט','בקופסת הנבגים שבראש הספורופיט','בארכגוניום','כן, לתאי הזרע','כן','בארכגוניום. ניזון מהגמטופיט והופך לספורופיט מחובר','אקסוספורית (דרך פרוטונמה)','נבגים (n)','ריזואידים. פיוניות אמיתיות ייתכנו רק בקופסת הנבגים','אברי מין עטופים ברקמה עקרה; קליפטרה, אופרקולום ופריסטום מגינים ומווסתים פיזור']},
+fern:{n:'שרכים',f:'Filicophyta',sc:['fern','sorus','proth'],note:'הפרותליון מצויר מוגדל. במציאות הוא זעיר.',
+ cy:[['נבג','n','נבג הומוספורי מופץ ברוח ונובט (אקסוספורי).'],['פרותליון','n','גמטופיט דמוי לב, עצמאי, פוטוסינתטי ודו-מיני.'],['אברי מין','n','אנתרידיה וארכגוניה על הפרותליון.'],['הפריה','2n','תאי הזרע שוחים במים אל הארכגוניום. נוצרת זיגוטה.'],['עובר','2n','ניזון תחילה מהפרותליון.'],['ספורופיט','2n','הדור הדומיננטי: שורשים, קנה שורש ועלים.'],['צברי מנבגים','2n','סורי בצד התחתון של הספורופיל.'],['מיוזה ופיזור','n','נוצרים נבגים, והאנולוס מעיף אותם.']],
+ d:['ספורופיט (2n)','יש, עם ליגנין','הומוספורי','עצמאי, פוטוסינתטי (פרותליון דו-מיני)','צעיר: מהגמטופיט. בוגר: עצמאי','על הפרותליון','בצברים (sori) בצד התחתון של הספורופיל','בארכגוניום','כן, לתאי הזרע','כן','בארכגוניום שעל הפרותליון. הופך לספורופיט עצמאי','אקסוספורית','נבגים (n)','שורשים, עצה ושיפה, ליגנין, קוטיקולה ופיוניות','נבגים עמידים לפיזור ברוח ומנגנון אנולוס']},
+equi:{n:'שבטבטים',f:'Equisetum',sc:['equi'],note:'בסיכום יש עליהם משפט אחד בלבד, והם לא מופיעים בראשי הפרקים. מה שמסומן ב-* הוא השלמה מידע כללי.',
+ cy:[['נבג','n','* נבג הומוספורי נובט.'],['גמטופיט','n','* קטן, ירוק ועצמאי, על פני הקרקע.'],['הפריה','2n','* תאי זרע שוטניים שוחים במים אל הארכגוניום.'],['עובר','2n','* ניזון תחילה מהגמטופיט.'],['ספורופיט','2n','גבעול מצולע ומפורק, עלים זעירים בדורים.'],['אצטרובל','2n','המנבגים מאורגנים באצטרובל בקצה הגבעול.'],['מיוזה','n','* נוצרים נבגים שמופצים ברוח.']],
+ d:['ספורופיט (2n)*','יש, עם ליגנין*','הומוספורי*','עצמאי, פוטוסינתטי*','צעיר: מהגמטופיט. בוגר: עצמאי*','על הגמטופיט*','באצטרובל בקצה הגבעול','בארכגוניום*','כן, לתאי הזרע*','כן*','בארכגוניום*','אקסוספורית*','נבגים (n)*','גבעול מצולע ומפורק, שורשים ורקמות הובלה*','נבגים מרוכזים באצטרובל בגובה']},
+lyco:{n:'ליקופודיום',f:'Lycopodium, הומוספורי',sc:['lyco','strobL','under'],fam:['lyco','sela'],note:'ליקופודיום וסלגינלה הם שתי הקבוצות של הליקופודיים.',
+ cy:[['נבג','n','נבג הומוספורי מופץ ברוח ונובט (אקסוספורי).'],['גמטופיט','n','דו-מיני. לרוב תת-קרקעי וניזון ממיקוריזה, לאורך שנים.'],['אברי מין','n','אנתרידיה וארכגוניה על הגמטופיט.'],['הפריה','2n','תאי זרע שוטניים שוחים במים אל הארכגוניום.'],['עובר','2n','בתוך הארכגוניום. ניזון מהגמטופיט.'],['ספורופיט','2n','הדור הדומיננטי: שורשים, גבעול ומיקרופילים.'],['אצטרובל','2n','ספורופילים עם מנבגים בקצה הגבעול.'],['מיוזה','n','תאים ספורוגניים יוצרים נבגים מסוג אחד.']],
+ d:['ספורופיט (2n)','יש, עם ליגנין','הומוספורי','לרוב תת-קרקעי, חסר כלורופיל, תלוי במיקוריזה. דו-מיני','צעיר: מהגמטופיט. בוגר: עצמאי','על הגמטופיט','על ספורופילים באצטרובל','בארכגוניום','כן, לתאי הזרע','כן','בארכגוניום. מצמיח שורש ועלים והופך לעצמאי','אקסוספורית','נבגים (n)','שורשים, מיקרופילים, עצה ושיפה, ליגנין','נבגים עמידים לפיזור ברוח, מנבגים מרוכזים באצטרובל']},
+sela:{n:'סלגינלה',f:'Selaginella, הטרוספורי',sc:['sela','strobS','endo'],fam:['lyco','sela'],note:'ליקופודי הטרוספורי. בציור הצמח הנבגים מוגדלים מאוד.',
+ cy:[['אצטרובל','2n','נושא מיקרוספורופילים ומגהספורופילים.'],['מיוזה','n','מיקרוספורוציטים יוצרים מיקרוספורות רבות. מגהספורוציט יוצר בדרך כלל 4 מגהספורות.'],['גמטופיט זכרי','n','מתפתח בתוך דופן המיקרוספורה (אנדוספורי).'],['גמטופיט נקבי','n','מתפתח בתוך דופן המגהספורה ונושא ארכגוניה.'],['הפריה','2n','תאי זרע שוטניים עדיין שוחים במים אל הארכגוניום.'],['עובר','2n','ניזון מהגמטופיט הנקבי.'],['ספורופיט','2n','צמח עצמאי ודומיננטי.']],
+ d:['ספורופיט (2n)','יש, עם ליגנין','הטרוספורי','זכרי ונקבי נפרדים, ניזונים מחומרי התשמורת שבנבג','צעיר: מהגמטופיט הנקבי. בוגר: עצמאי','בתוך דופן הנבג','מיקרו- ומגהספורנגיה באצטרובל','בארכגוניום שבגמטופיט הנקבי','כן, לתאי הזרע','כן','בגמטופיט הנקבי. הופך לספורופיט עצמאי','אנדוספורית','מיקרוספורות ומגהספורות (n)','שורשים, מיקרופילים, עצה ושיפה, ליגנין','הטרוספוריה והתפתחות אנדוספורית שמגנה מהתייבשות; אקסינה עם ספורופולנין']},
+pine:{n:'חשופי זרע',f:'Pinus, אורן',sc:['pine','grain','ovule','seed'],note:'הגמטופיט מיקרוסקופי: גרגר האבקה, והרקמה שבתוך הביצית. בציור הוא מוגדל.',
+ cy:[['עץ (ספורופיט)','2n','דומיננטי ועצמאי. נושא אצטרובלים זכריים ונקביים.'],['מיוזה','n','בשקי האבקה נוצרות מיקרוספורות. בנוצלוס שורדת לרוב מגהספורה אחת.'],['גרגר אבקה','n','גמטופיט זכרי (אנדוספורי), עם תא נחשון ותא גנרטיבי.'],['גמטופיט נקבי','n','מתפתח בתוך הנוצלוס, נושא ארכגוניה וניזון מהנוצלוס.'],['האבקה','n','הרוח מביאה את גרגר האבקה אל הפומה. זו עדיין לא הפריה.'],['נחשון והפריה','2n','הנחשון חודר דרך הנוצלוס ומעביר תא זרע לתא הביצה, בלי מים. נוצרת זיגוטה.'],['זרע','2n','קליפה (2n), אנדוספרם ראשוני (n) ועובר (2n).'],['נביטה','2n','העובר מתפתח לעץ חדש.']],
+ d:['ספורופיט (2n)','יש, עם ליגנין','הטרוספורי','זכרי: בגרגר האבקה. נקבי: בביצית, מהנוצלוס','עובר: מהאנדוספרם הראשוני. בוגר: עצמאי','ארכגוניה בגמטופיט הנקבי שבביצית. הגמטופיט הזכרי הוא גרגר האבקה','אצטרובל זכרי (שקי אבקה) ואצטרובל נקבי (ביציות)','בגמטופיט הנקבי שבביצית, דרך נחשון','לא','לא','בתוך הזרע. ניזון מהאנדוספרם הראשוני והופך לעץ','אנדוספורית','זרעים. גרגרי אבקה מפיצים את הגמטופיט הזכרי','שורשים, עצה ושיפה, ליגנין, קוטיקולה ופיוניות','גרגר אבקה, נחשון במקום מים, וזרע שמגן על העובר ומזין אותו']}};
+const FL=['דור דומיננטי','רקמות הובלה (עצה ושיפה)','הומוספוריה או הטרוספוריה','הזנת הגמטופיט, זכרי ונקבי','הזנת הספורופיט','מיקום אברי המין','מיקום המנבגים','מקום ההפריה','שוטונים','צורך במים חופשיים','העובר: היכן ולמה הופך','התפתחות הגמטופיט','יחידות תפוצה','התאמות בגוף הווגטטיבי','התאמות באברי הרבייה'];
+const LG={liver:['הגמטופיט הוא התאלוס והצמח הירוק','הספורופיט הוא החלק הכתום, תלוי בגמטופיט'],fern:['הגמטופיט הוא הפרותליון הזעיר','הספורופיט הוא הצמח הגדול'],equi:['הגמטופיט זעיר, על הקרקע','הספורופיט הוא הגבעולים והאצטרובל'],lyco:['הגמטופיט מתחת לקרקע','הספורופיט הוא הצמח כולו'],sela:['הגמטופיט חבוי בתוך דופן הנבג','הספורופיט הוא הצמח והאצטרובל'],pine:['גרגר האבקה והרקמה שבתוך הביצית','העץ, האצטרובלים ומעטפת הביצית']};
+const CARDS=[['liver','טחבניים','טחבי כבד וטחבי עלים',['liver','moss'],1],['fern','שרכים','הומוספוריים',['fern']],['equi','שבטבטים','Equisetum',['equi']],['lyco','ליקופודיום','הומוספורי',['lyco']],['sela','סלגינלה','הטרוספורית',['sela']],['pine','חשופי זרע','אורן: ענף וביצית בחתך',['pine','ovule'],1]];
+const PL=p=>p?`<span class="pl p${p}">${p}</span>`:'';
+const svg=(k,inner='')=>`<svg viewBox="0 0 400 400" role="img" aria-label="${V[k][0]}"><rect width="400" height="400" fill="#e3f0ea"/>${SC[k]()}${inner}</svg>`;
+let show='all',cur='home';
+/* home */
+function grid(){$('grid').innerHTML=CARDS.map(([k,n,s,p,w])=>`<button data-g="${k}" class="${w?'w':''}"><div class="pics">${p.map(x=>svg(x)).join('')}</div><span><b>${n}</b><em style="font-style:normal" data-l="${k}">${s}</em></span></button>`).join('')}
+function setShow(s){show=s;document.body.dataset.show=s;document.querySelectorAll('#tog button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));document.querySelectorAll('[data-l]').forEach(e=>{const k=e.dataset.l;e.textContent=s=='all'?CARDS.find(c=>c[0]==k)[2]:LG[k][s=='g'?0:1]})}
+grid();
+$('adapt').innerHTML=[['התייבשות','קוטיקולה מפחיתה איבוד מים, ופיות או פיוניות מאפשרות חילוף גזים.'],['תמיכה מכנית','ליגנין בדפנות העצה ותאי התמיכה מאפשר לצמוח לגובה.'],['הובלת מים וסוכרים','עצה, שיפה ושורשים אמיתיים, מהשרכים והלאה.'],['הגנה על הגמטות והעובר','טחבניים: אברי מין עטופים. שרכים וליקופודיום: נבגים עמידים. סלגינלה: גמטופיט בתוך הנבג. חשופי זרע: אבקה, נחשון וזרע.']].map(([a,b],i)=>`<details${i?'':' open'}><summary>${a}</summary><p>${b}</p></details>`).join('');
+/* group page */
+let gid,sc,sel,quizP=null,st=0;
+function openG(k){gid=k;sc=GR[k].sc[0];sel=0;quizP=null;st=0;const g=GR[k];
+ $('subs').innerHTML=(g.fam||[]).map(x=>`<button data-g="${x}" aria-pressed="${x==k}">${GR[x].n}</button>`).join('');$('subs').hidden=!g.fam;$('gnote').textContent=g.note;$('gnote').style.paddingTop=g.fam?'4px':'14px';
+ $('facts').innerHTML=FL.map((t,i)=>`<div><dt>${t}</dt><dd>${g.d[i]}</dd></div>`).join('')+(k=='liver'?'<div><dt>*</dt><dd>השלמה מידע כללי</dd></div>':'');scene();ring()}
+function scene(){const pins=V[sc][2];$('scs').innerHTML=GR[gid].sc.map(x=>`<button data-sc="${x}" aria-pressed="${x==sc}">${V[x][0]}</button>`).join('');
+ $('pic').innerHTML=svg(sc,pins.map(([t,x,y,a,b],i)=>`<g class="pin" data-i="${i}">${a==x&&b==y?'':`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/><circle cx="${x}" cy="${y}" r="3" style="fill:#12301f"/>`}<circle cx="${a}" cy="${b}" r="24" style="fill:transparent;stroke:none"/><circle cx="${a}" cy="${b}" r="14"/><text x="${a}" y="${b+5.5}" direction="ltr">${i+1}</text></g>`).join(''));
+ $('parts').innerHTML=pins.map(([t],i)=>`<button data-i="${i}"><i>${i+1}</i><span>${T[t][0]}</span>${PL(T[t][2])}</button>`).join('');$('parts').hidden=!!quizP;$('find').textContent=quizP?'חזרה ללימוד':'תרגול: מצאו את האיבר';quizP?ask():pick(sel)}
+function tdef(t){const x=T[t];return `<b>${x[0]}</b> ${PL(x[2])} <span class="muted">${x[1]}</span><p>${x[3]}</p>`}
+function pick(i){sel=i;document.querySelectorAll('#pic .pin,#parts button').forEach(e=>e.classList.toggle('on',+e.dataset.i==i));$('info').innerHTML=tdef(V[sc][2][i][0])}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function ask(m=''){document.querySelectorAll('.pin').forEach(e=>e.classList.remove('ok','no','on'));if(!quizP.q.length){$('info').innerHTML=`<b>סיימתם את הציור</b><p>${quizP.ok} מתוך ${V[sc][2].length} בניסיון ראשון.</p>`;return}quizP.miss=0;$('info').innerHTML=`${m}<b>איפה: ${T[V[sc][2][quizP.q[0]][0]][0]}?</b><p class="muted">לחצו על המספר המתאים בציור.</p>`}
+function start(){quizP={q:shuf(V[sc][2].map((_,i)=>i)),ok:0,miss:0}}
+$('pic').onclick=e=>{const p=e.target.closest('.pin');if(!p)return;const i=+p.dataset.i;if(!quizP)return pick(i);if(!quizP.q.length)return;if(i==quizP.q[0]){if(!quizP.miss)quizP.ok++;const n=T[V[sc][2][i][0]][0];quizP.q.shift();ask(`<p style="color:var(--G);font-weight:700">נכון, ${n} הוא מספר ${i+1}.</p>`);p.classList.add('ok')}else{quizP.miss=1;p.classList.add('no')}};
+$('parts').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);if(innerWidth<760)$('pic').scrollIntoView({block:'center',behavior:'smooth'})}};
+$('scs').onclick=e=>{const b=e.target.closest('button');if(b){sc=b.dataset.sc;sel=0;if(quizP)start();scene()}};
+$('find').onclick=()=>{quizP?quizP=null:start();scene()};
+function ring(){const c=GR[gid].cy,n=c.length,pt=i=>{const a=(i/n*360-90)*Math.PI/180;return[200+150*Math.cos(a),200+150*Math.sin(a)]},col=p=>p=='n'?'#0a7a57':'#c2410c';
+ $('ring').innerHTML='<svg viewBox="0 0 400 400" role="img" aria-label="מחזור החיים">'+c.map((x,i)=>{const[a,b]=pt(i),[d,e]=pt(i+1);return `<path d="M${a} ${b}A150 150 0 0 1 ${d} ${e}" fill="none" stroke="${col(x[1])}" stroke-width="7"/>`}).join('')+c.map((x,i)=>{const[a,b]=pt(i);return `<g data-i="${i}" style="cursor:pointer"><circle cx="${a}" cy="${b}" r="${i==st?34:27}" fill="${col(x[1])}" stroke="${i==st?'#d3ec7a':'#fff'}" stroke-width="${i==st?7:3}"/><text x="${a}" y="${b+7}" text-anchor="middle" direction="ltr" style="font:700 20px Rubik,Arial" fill="#fff">${x[1]}</text></g>`}).join('')+`</svg><div>${c[st][0]}<span class="pl p${c[st][1]}">${c[st][1]}</span></div>`;
+ $('step').innerHTML=`<b>${st+1}. ${c[st][0]}</b> ${PL(c[st][1])}<p>${c[st][2]}</p>`}
+const go=d=>{const n=GR[gid].cy.length;st=(st+d+n)%n;ring()};$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('ring').onclick=e=>{const g=e.target.closest('g[data-i]');if(g){st=+g.dataset.i;ring()}};
+/* topics */
+const EX=[['דופן הנבג',[['אקסינה',T.exine[3]],['אינטינה',T.intine[3]],['ספורופולנין',T.sppn[3]]]],['מבנה אברי המין והמנבגים',[['אנתרידיום',T.anth[3]],['ארכגוניום',T.arch[3]],['מנבג',T.sang[3]],['אנולוס (שרכים)',T.annu[3]],['קופסת נבגים (טחבי עלים)',T.caps[3]]]],['איך נוצר עובר',[['עובר',T.embr[3]]]],['מיקרו מול מגה',[['ספורופיל','מיקרוספורופיל נושא מיקרוספורנגיום; מגהספורופיל נושא מגהספורנגיום. כולם 2n.'],['ספורוציט','תא אם 2n, עובר מיוזה.'],['ספורה','n. מיקרוספורה הופכת לגמטופיט זכרי, מגהספורה לגמטופיט נקבי.']]],['מביצית לזרע',[['אינטגומנט (2n)','הופך לקליפת הזרע (2n).'],['גמטופיט נקבי (n)','הופך לאנדוספרם ראשוני (n).'],['זיגוטה (2n)','הופכת לעובר (2n).'],['ביצית','הופכת לזרע.']]]];
+const TP=[...FL.map((t,i)=>[t,Object.values(GR).map(g=>[g.n,g.d[i]])]),...EX];let tp=0,known=store.get('topics',[]);
+function topics(){$('tps').innerHTML=TP.map((t,i)=>`<option value="${i}" ${i==tp?'selected':''}>${known.includes(t[0])?'✓ ':''}${t[0]}</option>`).join('');$('tname').textContent=TP[tp][0];$('tprog').textContent=`סימנת ${known.length} מתוך ${TP.length} נושאים. הנושאים לפי ראשי הפרקים לבוחן. * השלמה מידע כללי.`;$('done').checked=known.includes(TP[tp][0]);
+ $('cmp').innerHTML=TP[tp][1].map(([a,b])=>`<button data-a="${b}"><b>${a}</b><span class="${$('hide').checked?'hid':''}">${$('hide').checked?'לחצו כדי לגלות':b}</span></button>`).join('')}
+$('tps').onchange=e=>{tp=+e.target.value;topics()};
+$('cmp').onclick=e=>{const b=e.target.closest('button');if(b){const s=b.querySelector('span');s.textContent=b.dataset.a;s.className=''}};
+$('hide').onchange=topics;$('done').onchange=()=>{const n=TP[tp][0];known=known.filter(x=>x!=n);if($('done').checked)known.push(n);store.set('topics',known);topics()};
+/* cards */
+/* which groups each term belongs to: L liverworts, M mosses, F ferns, E horsetails, Y Lycopodium, S Selaginella, P gymnosperms */
+const FN={L:'טחבי כבד',M:'טחבי עלים',F:'שרכים',E:'שבטבטים',Y:'ליקופודיום',S:'סלגינלה',P:'חשופי זרע'},FM={};
+for(const[g,k]of Object.entries({L:'thallus gcup gemma antst arcst lsp pore air photo stor scale',M:'mgam proto foot seta caps caly oper peri',F:'fronds sorus annu proth',E:'estem ewh eg',Y:'lg myc',P:'sac mcone fcone needle pol wing tcell gcell tube ovul nuc integ mpyle coat endos seedt',LMF:'rhiz',FE:'rhizome',YS:'mphyl axis',SP:'misphyll mesphyll misang mesang micyte mecyte mispore mespore exine intine mg fg hetero endo',LMFEY:'homo exo spor',FEYS:'young',FYSP:'sphyll',EYSP:'strobi',FEYSP:'root xyl phl lig',MFEYSP:'stoma',LMFEYS:'anth sper water spore',LMFEYSP:'cut arch egg sang sppn embr'}))k.split(' ').forEach(t=>FM[t]=g);
+const fam=t=>'<span class="fam">'+(FM[t].length==7?['כל הקבוצות']:FM[t]=='LMFEYS'?['כל הקבוצות חוץ מחשופי זרע']:FM[t]=='MFEYSP'?['כל הקבוצות חוץ מטחבי כבד']:[...FM[t]].map(c=>FN[c])).map(n=>`<i>${n}</i>`).join('')+'</span>';
+const CF={all:['הכול',Object.keys(T)]};for(const[k,n,c]of[['b','טחבניים','LM'],['f','שרכים ושבטבטים','FE'],['l','ליקופודיים','YS'],['p','חשופי זרע','P']])CF[k]=[n,Object.keys(T).filter(t=>[...c].some(x=>FM[t].includes(x)))];
+let cf='all',kn=store.get('cards',[]),deck=[],flip=0;
+function mk(){deck=shuf(CF[cf][1].filter(t=>!kn.includes(t)));flip=0;card()}
+function card(){$('cf').innerHTML=Object.entries(CF).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==cf}">${v[0]}</button>`).join('');$('cprog').textContent=`נשארו ${deck.length} מתוך ${CF[cf][1].length}. לחצו על הכרטיס כדי להפוך.`;const t=deck[0];$('fc').className='fc'+(flip?' f':'');$('fc').innerHTML=!t?'<b>סיימתם את החבילה</b>':flip?`<b>${T[t][0]}</b>${PL(T[t][2])}<span>${T[t][3]}</span>${fam(t)}`:`<b>${T[t][0]}</b><span>${T[t][1]}</span>${fam(t)}`;$('know').disabled=$('again').disabled=!t}
+$('fc').onclick=()=>{flip^=1;card()};$('cf').onclick=e=>{const b=e.target.closest('button');if(b){cf=b.dataset.k;mk()}};
+$('know').onclick=()=>{kn.push(deck.shift());store.set('cards',kn);flip=0;card()};$('again').onclick=()=>{deck.push(deck.shift());flip=0;card()};$('creset').onclick=()=>{kn=kn.filter(t=>!CF[cf][1].includes(t));store.set('cards',kn);mk()};
+/* quiz: question, [correct, ...], explanation */
+const Q=[
+['באיזו קבוצה הגמטופיט הוא הדור הדומיננטי?',['טחבי עלים','שרכים','סלגינלה','חשופי זרע'],'בטחבניים הגמטופיט דומיננטי. משרכים והלאה הספורופיט דומיננטי.'],
+['לאילו תאי זרע אין שוטונים?',['חשופי זרע (אורן)','סלגינלה','שרכים','ליקופודיום'],'באורן הנחשון מוביל את תאי הזרע, ולכן אין צורך בשחייה.'],
+['סלגינלה הטרוספורית. האם היא זקוקה למים חופשיים להפריה?',['כן, תאי הזרע שוטניים ושוחים','לא, יש לה נחשון אבקה','לא, הגמטופיט שלה אנדוספורי','כן, אבל רק לפיזור הנבגים'],'הטרוספוריה ואנדוספוריה לא מבטלות את התלות במים. רק הנחשון מבטל אותה.'],
+['מהו האנדוספרם הראשוני בחשופי זרע?',['הגמטופיט הנקבי, n','תוצר של הפריה, 3n','רקמת הנוצלוס, 2n','חלק מהעובר, 2n'],'זו רקמת הזנה הפלואידית שמקורה בגמטופיט הנקבי, עוד לפני ההפריה.'],
+['ממה מתפתחת קליפת הזרע?',['מהאינטגומנט','מהנוצלוס','מהאקסינה','מהזיגוטה'],'האינטגומנט (2n) שייך לספורופיט ההורה.'],
+['מה הפלואידיות של הקליפטרה ומה מקורה?',['n, שריד של דופן הארכגוניום','2n, חלק מדופן הקופסה','n, שריד של הפרוטונמה','2n, המכסה של הקופסה'],'הקליפטרה היא רקמת גמטופיט שיושבת על הספורופיט.'],
+['ממה ניזון הגמטופיט התת-קרקעי של ליקופודיום?',['ממיקוריזה, סימביוזה עם פטריות','מפוטוסינתזה עצמאית','מהספורופיט הבוגר','מחומרי התשמורת שבנבג בלבד'],'הוא חסר כלורופיל וגדל שנים בעזרת פטריות.'],
+['התפתחות אנדוספורית מאפיינת את:',['סלגינלה וחשופי זרע','שרכים וליקופודיום','טחבי כבד וטחבי עלים','ליקופודיום וסלגינלה'],'בשתיהן הגמטופיט מתפתח בתוך דופן הנבג. שתיהן הטרוספוריות.'],
+['מה תפקיד האנולוס?',['לקרוע את המנבג ולהעיף נבגים','לווסת פיזור לפי לחות בטחבי עלים','להגן על תא הביצה','לעגן את הפרותליון לקרקע'],'מתח מים מושך את האנולוס, והוא משתחרר כקפיץ. הפריסטום הוא של טחבי העלים.'],
+['מהו הפרותליון?',['הגמטופיט של השרכים','הספורופיט הצעיר של השרכים','הגמטופיט של טחבי העלים','צבר מנבגים של שרך'],'דמוי לב, n, עצמאי ופוטוסינתטי.'],
+['מה נובט מהנבג של טחבי עלים?',['פרוטונמה','פרותליון','תאלוס שטוח','עובר'],'הפרוטונמה היא חוט ירוק שמצמיח ניצנים. לא לבלבל עם פרותליון של שרכים.'],
+['איפה חלה ההפריה בשרכים?',['בארכגוניום שעל הפרותליון','בתוך הסורוס','באנתרידיום','במנבג שעל הספורופיל'],'תאי הזרע שוחים אל הארכגוניום, שם נמצא תא הביצה.'],
+['איזה תהליך יוצר גמטות בצמחים האלה?',['מיטוזה, כי הגמטופיט כבר n','מיוזה בתוך הארכגוניום','מיוזה בתוך האנתרידיום','הפריה'],'המיוזה יוצרת נבגים. הגמטות נוצרות במיטוזה מגמטופיט הפלואידי.'],
+['מה עושה התא הגנרטיבי?',['מתחלק ויוצר תאי זרע','מצמיח את הנחשון','הופך לתא הביצה','יוצר את האקסינה'],'תא הנחשון מצמיח את הנחשון.'],
+['הנוצלוס הוא:',['המגהספורנגיום, 2n','הגמטופיט הנקבי, n','המגהספורה, n','מעטפת הביצית, 2n'],'הנוצלוס הוא רקמת המגהספורנגיום. המעטפת היא האינטגומנט.'],
+['כמה מגהספורות נוצרות בדרך כלל ממגהספורוציט בסלגינלה?',['4','1','2','מאות'],'בחשופי זרע, לעומת זאת, שורדת לרוב רק אחת.'],
+['מה ההבדל בין פיה לפיונית?',['הפיה פתוחה תמיד; לפיונית יש תאי סגירה','הפיה בספורופיט; הפיונית בגמטופיט','הפיונית פתוחה תמיד; הפיה נסגרת','אין הבדל'],'הפיות הקבועות נמצאות בתאלוס של טחבי כבד.'],
+['לאיזו קבוצה יש רקמות הובלה אבל אין זרע?',['שרכים','טחבי כבד','חשופי זרע','טחבי עלים'],'שרכים וליקופודיים הם וסקולריים חסרי זרע.'],
+['ספורופולנין נמצא בעיקר ב:',['אקסינה','אינטינה','ליגנין','קוטיקולה'],'הוא מגן על הנבג או גרגר האבקה מהתייבשות ומקרינה.'],
+['ממה ניזון העובר בזרע של אורן?',['מהאנדוספרם הראשוני','מהאינטגומנט','מגרגר האבקה','מהאקסינה'],'זו רקמת ההזנה המוכנה בתוך הזרע.'],
+['מהי גמה?',['יחידת תפוצה וגטטיבית, n','נבג שנוצר במיוזה','איבר מין זכרי','ספורופיט צעיר'],'גדלה לתאלוס זהה גנטית, בלי הפריה.'],
+['מהו שק האבקה?',['מיקרוספורנגיום','מגהספורנגיום','מיקרוספורה','גמטופיט זכרי'],'שק האבקה הוא 2n. הגמטופיט הזכרי הוא גרגר האבקה, n.'],
+['מה נכון על הספורופיט של טחבי עלים?',['מחובר לגמטופיט וניזון ממנו','עצמאי לחלוטין בבגרותו','הפלואידי','בעל שורשים אמיתיים'],'בחלק מהמינים הוא מבצע מעט פוטוסינתזה בצעירותו.'],
+['איזו יחידת תפוצה מפיצה את הצמח בחשופי זרע?',['זרע','גרגר אבקה','מגהספורה','גמה'],'גרגר האבקה מפיץ רק את הגמטופיט הזכרי.']];
+let qm='q',qd=[],qi=0,qok=0,rt=0;
+function qstart(){const x=qm=='d'||qm=='t';$('qx').hidden=!x;$('qw').hidden=x;qi=qok=0;qd=qm=='q'?shuf(Q).map(q=>({q:q[0],a:q[1][0],o:shuf(q[1]),e:q[2]})):shuf(Object.keys(T).filter(t=>T[t][2])).slice(0,20).map(t=>({q:`${T[t][0]}: n או 2n?`,a:T[t][2],o:['n','2n'],e:T[t][3]}));question();if(qm=='d')oa.length?odraw():ostart();if(qm=='t')ydraw()}
+function question(){$('qm').innerHTML=[['q','שאלות לבוחן'],['p','n או 2n?'],['d','שרטוט הביצית'],['t','טבלת כן / לא']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==qm}">${n}</button>`).join('');$('qb').style.width=qi/qd.length*100+'%';$('qe').hidden=true;$('qn').hidden=true;
+ if(qi>=qd.length){$('qs').textContent='';$('qq').textContent=`סיימתם: ${qok} תשובות נכונות מתוך ${rt=qd.length}`;const w=qd.filter(x=>x.w);$('qo').innerHTML=(w.length?'<button data-r="w">לתרגל שוב את הטעויות</button>':'')+'<button data-r="all">סבב חדש</button>';return}
+ const x=qd[qi];$('qs').textContent=`שאלה ${qi+1} מתוך ${qd.length}, ${qok} נכונות`;$('qq').textContent=x.q;$('qo').innerHTML=x.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}
+$('qo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){if(b.dataset.r=='w'){qd=shuf(qd.filter(x=>x.w)).map(x=>({...x,w:0}));qi=qok=0;question()}else qstart();return}const x=qd[qi];if(!$('qn').hidden)return;const ok=x.o[b.dataset.i]==x.a;if(ok)qok++;else{x.w=1;b.classList.add('no')}[...$('qo').children].forEach((c,i)=>x.o[i]==x.a&&c.classList.add('ok'));$('qe').innerHTML=`<b>${ok?'נכון':'לא נכון'}</b><p>${x.e}</p>`;$('qe').hidden=$('qn').hidden=false;$('qn').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('qn').onclick=()=>{qi++;question();scrollTo(0,0)};$('qm').onclick=e=>{const b=e.target.closest('button');if(b){qm=b.dataset.k;qstart()}};
+/* exam-style practice: d = ovule diagram, t = yes/no table */
+const OP=[ /* part before fertilisation, ploidy, name after fertilisation, its ploidy, pin y, target x, target y, explanation */
+['פומה סגורה','2n',0,0,130,858,500,'הקצה שבו האינטגומנט נסגר אחרי שהאבקה נכנסה. לכן זו רקמת אינטגומנט, 2n.'],
+['תא אבקה','',0,0,270,912,582,'החלל שבין האינטגומנט לנוצלוס, שאליו מגיע גרגר האבקה. לחלל עצמו אין פלואידיות, ולכן היא לא נבדקת כאן. הגרגר שבתוכו הוא n.'],
+['נחשון','n',0,0,410,858,672,'צומח מגרגר האבקה, הגמטופיט הזכרי.'],
+['נוצלוס','2n',0,0,550,950,784,'המגהספורנגיום, רקמה של הספורופיט.'],
+['תא ביצה','n','זיגוטה מתפתחת','2n',690,850,800,'רק כאן הפלואידיות משתנה: n לפני ההפריה, 2n אחריה.'],
+['גמטופיט נקבי','n','אנדוספרם ראשוני','n',830,884,980,'אותה רקמה מקבלת שם חדש ונשארת n. אנדוספרם שניוני קיים רק במכוסי זרע.'],
+['אינטגומנט','2n','קליפת הזרע','2n',970,1070,1040,'רקמה של הספורופיט ההורה, לפני ההפריה ואחריה.'],
+['חלצה','2n',0,0,1130,848,1196,'בסיס הביצית, בצד שמול הפומה.']];
+const AF=['זיגוטה מתפתחת','אנדוספרם ראשוני','אנדוספרם שניוני','קליפת הזרע'];
+let ob=[],oi=0,oa=[];
+const ovs=()=>{const p=(d,f)=>`<path d="${d}" fill="${f}" stroke="#222" stroke-width="8" stroke-linejoin="round"/>`;
+ return `<svg viewBox="20 60 1290 1640" role="img" aria-label="חתך אורך בביצית של אורן, עם מספרים 1 עד 8">`
+ +p('M511 512L523 870Q560 1160 900 1290Q1060 1510 1312 1680H790Q420 1330 330 1024Q300 860 292 692Z','#e5c490')+p('M196 550L292 692Q280 960 153 1300Q205 960 194 625Z','#d9a0c4')
+ +p('M44 302L538 230Q700 163 860 162Q1010 165 1142 198L1127 340Q1010 308 880 309Q760 310 652 330Q520 368 511 512L292 692L196 550Q180 490 120 477Q78 480 54 517Z','#b98653')
+ +p('M858 469Q970 475 1022 625Q1060 780 1089 967Q1110 1150 1040 1243Q975 1300 890 1290Q740 1245 614 1137Q510 1000 531 835Q550 680 643 568Q740 470 858 469Z','#5b9bd8')
+ +p('M858 524Q950 530 979 662L1028 945Q1040 1120 994 1195Q940 1242 842 1213Q690 1150 629 1042Q580 910 605 775Q625 660 710 577Q780 524 858 524Z','#fff')
+ +p('M814 572Q860 590 937 720Q1005 860 990 1024Q965 1200 857 1208Q710 1160 671 1024Q645 850 709 692Q760 590 814 572Z','#7fbb52')
+ +p('M814 729Q905 740 933 890Q950 1030 898 1090Q845 1135 785 1125Q695 1080 684 967Q675 830 728 767Q770 728 814 729Z','#fbd25e')
+ +['#222" stroke-width="24','#ff9d3c" stroke-width="12'].map(s=>`<path d="M862 610Q880 660 853 683Q835 705 842 742" fill="none" stroke="${s}"/>`).join('')
+ +C(832,576,17,'#ffd3a0','#222',6)+C(886,576,17,'#ffd3a0','#222',6)+C(859,593,25,'#ff9d3c','#222',6)+O(844,785,33,49,'#d93a3a','#222',6,-6)+O(844,783,11,22,'#fbe0dc')
+ +OP.map((o,i)=>{const a=oa[i];return `<g class="pin${a&&a.done?a.ok?' ok':' no':''}${i==oi?' cur':''}" data-i="${i}"><line x1="${o[5]}" y1="${o[6]}" x2="1230" y2="${o[4]}"/><circle cx="${o[5]}" cy="${o[6]}" r="9" style="fill:#12301f"/><circle cx="1230" cy="${o[4]}" r="50"/><text x="1230" y="${o[4]+20}" direction="ltr">${i+1}</text></g>`}).join('')+'</svg>'};
+function ostart(){ob=shuf(OP.map(o=>o[0]));oa=OP.map(()=>({}));oi=0;odraw()}
+function odraw(){const o=OP[oi],a=oa[oi],n=oa.filter(x=>x.done).length,
+ btn=(k,v,right)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${a[k]==v}" ${a.done?'disabled':''} class="${a.done?v==right?'ok':a[k]==v?'no':'':''}">${v}</button>`,
+ pp=(k,right)=>`<div class="pp"><span>פלואידיות:</span>${['n','2n'].map(v=>btn(k,v,right)).join('')}</div>`;
+ $('qx').innerHTML=`<div class="ovw"><div class="ov">${ovs()}</div><div><p class="q" style="margin:0 0 4px">מה מסומן במספר ${oi+1}?</p><p class="muted" style="margin-bottom:14px">נענו ${n} מתוך ${OP.length}, ${oa.filter(x=>x.ok).length} נכונות. אפשר לעבור בין המספרים בלחיצה על הציור.</p>
+ <fieldset class="bank"><legend>האיבר</legend><div>${ob.map(v=>btn('b',v,o[0])).join('')}</div>${pp('bp',o[1])}</fieldset>
+ <fieldset class="bank"><legend>השם אחרי ההפריה, רק אם יש כזה</legend><div>${AF.map(v=>btn('f',v,o[2])).join('')}</div>${a.f||a.done&&o[2]?pp('fp',o[3]):''}</fieldset>
+ ${a.done?`<div class="info"><b>${a.ok?'נכון':'לא מדויק'}</b><p><b style="font-size:inherit">${o[0]}</b> ${PL(o[1])}${o[2]?`, ואחרי ההפריה <b style="font-size:inherit">${o[2]}</b> ${PL(o[3])}`:', בלי שם נוסף אחרי ההפריה'}. ${o[7]}</p></div>`:''}
+ <div class="row">${a.done?n<OP.length?'<button class="btn" data-x="next">למספר הבא</button>':'':'<button class="btn" data-x="check">בדיקה</button>'}<button class="btn alt" data-x="reset">התחלה מחדש</button></div></div></div>`}
+function oclick(e){const p=e.target.closest('.pin'),b=e.target.closest('button'),a=oa[oi],o=OP[oi];if(p){oi=+p.dataset.i;return odraw()}if(!b)return;
+ if(b.dataset.k){const k=b.dataset.k;a[k]=a[k]==b.dataset.v?undefined:b.dataset.v;if(k=='f'&&!a.f)a.fp=undefined;odraw()}
+ else if(b.dataset.x=='check'){a.done=1;a.ok=a.b==o[0]&&(!o[1]||a.bp==o[1])&&(a.f||0)==o[2]&&(!o[2]||a.fp==o[3]);odraw()}
+ else if(b.dataset.x=='next'){do oi=(oi+1)%OP.length;while(oa[oi].done);odraw();if(innerWidth<760)$('qx').scrollIntoView({behavior:'smooth'})}else ostart()}
+/* rows: K yes, L no, ? = the plain answer, though "both" may be the official one */
+const YC=['טחבי עלים','שרכים הומוספוריים','ליקופודיים הטרוספוריים','חשופי זרע (אורן)'],YV={K:'כן',L:'לא'},YO=['','כן','לא','גם וגם'];
+const YR=[['יצירת תא ביצה','KKKK'],['העובר אוטוטרופי','LLLL','אם כתוב "הטרוטרופי", התשובה היא כן בכולן: העובר ניזון תחילה מההורה.'],['תפוצה ע"י מיוספורות','KKKL?','הצמח מופץ בזרעים, אבל גרגר האבקה, שמקורו במיקרוספורה, מופץ ברוח.'],['אברי המין עטופים בשכבת הגנה','KKKK?','יש ארכגוניה בתוך הביצית, אבל אין אנתרידיה.'],['יצירת אצטרובלים על גבי הספורופיט','LLKK'],['התפתחות הגמטופיט בגבולות הנבג (אנדוספורית)','LLKK'],['יצירת ביצית','LLLK','לא לבלבל עם תא ביצה, שקיים בכולן.'],['גמטות זכריות חסרות שוטונים','LLLK'],['נבגים הומוספוריים','KKLL'],['גמטופיט אוטוטרופי','KKLL','בסלגינלה הוא ניזון מהתשמורת שבנבג, ובאורן הנקבי ניזון מהנוצלוס.'],['גמטות זכריות בעלות שוטונים','KKKL'],['יצירת עובר','KKKK'],['תאים עקרים סביב אברי המין','KKKK?','יש ארכגוניה, אבל אין אנתרידיה.'],['ייצור זרע','LLLK'],['עצה ושיפה','LKKK'],['ייצור מיטוספורות','LLLL','מיטוספורות נוצרות במיטוזה. כאן הנבגים נוצרים במיוזה.']];
+let ya=store.get('table',{}),yd=0;
+function yscore(){let s=0;YR.forEach((r,i)=>[0,1,2,3].forEach(j=>{const v=YO[ya[i+'-'+j]||0];if(v&&(v==YV[r[1][j]]||j==3&&r[1][4]&&v=='גם וגם'))s++}));return s}
+function ydraw(){$('qx').innerHTML=`<p class="q">האם התכונה קיימת בקבוצה?</p><p class="muted">כל לחיצה על תא מחליפה: כן, לא, גם וגם.</p>${yd?`<div class="info" style="min-height:0"><b>${yscore()} מתוך ${YR.length*4} נכונות</b><p>בתא שגוי או ריק מופיעה התשובה הנכונה. התשובות לפי הסיכום. ב־3 תאים שמסומנים ב־* ייתכן שהתשובה הרשמית היא "גם וגם", ולכן גם היא מתקבלת.</p></div>`:''}
+ <div class="yn"><div class="yh"><i>תכונה</i>${YC.map(c=>`<span>${c}</span>`).join('')}</div>${YR.map((r,i)=>`<div class="yr"><p>${r[0]}</p><div>${YC.map((c,j)=>{const v=YO[ya[i+'-'+j]||0],k=YV[r[1][j]],q=j==3&&r[1][4],ok=v==k||q&&v=='גם וגם';return `<button data-c="${i}-${j}" aria-label="${r[0]}, ${c}: ${yd?k:v||'ריק'}" ${yd?'disabled':''} class="${yd?v?ok?'ok':'no':'em':''}">${yd?(ok?v:k)+(q?'*':'')+(v&&!ok?`<small>סימנת ${v}</small>`:''):v||'·'}</button>`}).join('')}</div>${yd&&r[2]?`<p class="muted" style="font-weight:400;margin-top:6px;grid-column:1/-1">${r[2]}</p>`:''}</div>`).join('')}</div>
+ <div class="row">${yd?'':'<button class="btn" data-x="check">בדיקת הטבלה</button>'}<button class="btn alt" data-x="reset">${yd?'ניסיון חדש':'ניקוי הטבלה'}</button></div>`}
+function yclick(e){const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(c){ya[c]=((ya[c]||0)+1)%4;store.set('table',ya);b.textContent=YO[ya[c]]||'·';b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/: [^:]*$/,': '+(YO[ya[c]]||'ריק')))}
+ else{yd=b.dataset.x=='check'?1:0;if(!yd){ya={};store.set('table',ya)}ydraw();$('v-quiz').scrollIntoView()}}
+$('qx').onclick=e=>qm=='d'?oclick(e):yclick(e);
+/* computer keyboard */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const on=e.target.tagName=='BUTTON',go=id=>{e.preventDefault();$(id).click()};
+ if(cur=='cards'){if((e.key==' '||e.key=='Enter')&&!on)go('fc');else if(e.key=='ArrowLeft'&&!$('know').disabled)go('know');else if(e.key=='ArrowRight'&&!$('again').disabled)go('again')}
+ if(cur=='quiz'&&(qm=='q'||qm=='p')){const b=/^[1-4]$/.test(e.key)&&$('qo').children[e.key-1];if(b)b.click();else if(e.key=='Enter'&&!on&&!$('qn').hidden)go('qn')}});
+/* terms */
+function terms(){const s=$('srch').value.trim().toLowerCase();$('tl').innerHTML=Object.entries(T).map(([k,x])=>[...x,k]).filter(x=>(x[0]+x[1]+x[3]).toLowerCase().includes(s)).sort((a,b)=>a[0].localeCompare(b[0],'he')).map(x=>`<details${s?' open':''}><summary>${x[0]} ${PL(x[2])} <span class="muted" style="font-weight:400">${x[1]}</span></summary><p>${x[3]}</p>${fam(x[4])}</details>`).join('')||'<p>לא נמצא מושג כזה.</p>'}
+$('srch').oninput=terms;
+/* sprint */
+const N='<span class="pl pn">n</span>',D='<span class="pl p2n">2n</span>',ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>',pc=k=>`<div class="pic" data-p="all">${svg(k)}</div><p class="muted cap">לחצו על הציור: גמטופיט, ספורופיט, הכול</p>`,key=t=>`<p class="key">${t}</p>`,tf=a=>a.map(([q,x])=>`<button class="tf" data-a="${x}">${q}</button>`).join('');
+const SL=[
+['הטבלה ששווה הכי הרבה',`<table><thead><tr><th>קבוצה</th><th>שולט</th><th>נבגים</th><th>גדילה</th><th>מים</th></tr></thead><tbody>${[['טחבי כבד',N,'הומו','אקסו','כן'],['טחבי עלים',N,'הומו','אקסו','כן'],['שרכים',D,'הומו','אקסו','כן'],['ליקופודיום',D,'הומו','אקסו','כן'],['סלגינלה',D,'*הטרו','*אנדו','כן'],['חשופי זרע',D,'*הטרו','*אנדו','*לא']].map(q=>'<tr>'+q.map(c=>c[0]=='*'?`<td class="hot">${c.slice(1)}</td>`:`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table>`+key('צריך מים = לתאי הזרע יש שוטונים. רק בחשופי זרע אין שוטונים ואין צורך במים.')+ul(['<b>עצה ושיפה:</b> אין בטחבניים, יש בכל השאר.','<b>זרע:</b> רק בחשופי זרע.'])],
+['המחזור שחוזר בכולם',`<div class="flow"><div class="d"><span>ספורופיט</span><span class="pl">2n</span></div><p>מיוזה, בתוך המנבג</p><div><span>נבג</span><span class="pl">n</span></div><p>נביטה וחלוקות מיטוזה</p><div><span>גמטופיט</span><span class="pl">n</span></div><p>מיטוזה, באברי המין</p><div><span>גמטות</span><span class="pl">n</span></div><p>הפריה, בארכגוניום</p><div class="d"><span>זיגוטה, ואז עובר</span><span class="pl">2n</span></div></div>`+key('המלכודת: מיוזה יוצרת נבגים, לא גמטות. הגמטות נוצרות במיטוזה.')],
+['טחבי כבד',pc('liver')+ul(['<b>גמטופיט:</b> תאלוס שטוח, עצמאי ופוטוסינתטי.','<b>ספורופיט:</b> קטן, תלוי בגמטופיט.','<b>פיות</b> קבועות, תמיד פתוחות. מתחתן חללי אוויר.','<b>גמות</b> ('+N+'): תפוצה וגטטיבית, זהות גנטית.','<b>ריזואידים</b> חד-תאיים, לא שורשים.'])],
+['טחבי עלים',pc('moss')+ul(['נבג ← <b>פרוטונמה</b> (חוט ירוק) ← גמטופיט זקוף.','<b>אברי המין</b> בקודקודי הגמטופיט.','<b>ספורופיט:</b> רגל, גבעולון וקופסת נבגים. ניזון מהגמטופיט.','<b>פיוניות אמיתיות</b> ייתכנו רק בקופסת הנבגים.'])],
+['קופסת הנבגים',pc('capsule')+ul(['<b>קליפטרה</b> '+N+': שריד של דופן הארכגוניום.','<b>אופרקולום</b> '+D+': המכסה. נושר.','<b>פריסטום</b> '+D+': שיניים שמווסתות פיזור לפי לחות.','<b>תאים ספורוגניים</b> '+D+' עוברים מיוזה לנבגים '+N+'.'])+key('הקליפטרה יושבת על ספורופיט, אבל היא n.')],
+['שרכים',pc('fern')+ul(['<b>ספורופיט</b> שולט: שורשים, קנה שורש ועלים.','<b>גמטופיט: פרותליון</b>, דמוי לב, זעיר, עצמאי ודו-מיני.','<b>סורי:</b> צברי מנבגים בצד התחתון של הספורופיל.','<b>אנולוס:</b> מתייבש, קורע את המנבג ומעיף נבגים כקפיץ.','<b>העובר</b> ניזון תחילה מהפרותליון.'])],
+['ליקופודיום',pc('lyco')+ul(['<b>הומוספורי</b>, אקסוספורי.','<b>אצטרובל:</b> ציר עם ספורופילים שנושאים מנבגים.','<b>מיקרופילים:</b> עלים קטנים.','<b>גמטופיט</b> דו-מיני, לרוב תת-קרקעי וחסר כלורופיל.'])+key('הגמטופיט התת-קרקעי ניזון ממיקוריזה (פטריות), לא מפוטוסינתזה.')],
+['סלגינלה',pc('strobS')+ul(['<b>מיקרו:</b> ספורופיל ← ספורנגיום ← ספורוציט '+D+' ← מיוזה ← הרבה ספורות '+N+' ← גמטופיט <b>זכרי</b>.','<b>מגה (מאקרו):</b> אותו מסלול, בדרך כלל 4 ספורות גדולות ← גמטופיט <b>נקבי</b>.','<b>אנדוספורי:</b> הגמטופיט בתוך דופן הנבג, ניזון מהתשמורת שבו.'])+key('הטרוספורית ואנדוספורית, ועדיין צריכה מים: תאי הזרע שוטניים.')],
+['חשופי זרע: הצד הזכרי',pc('grain')+ul(['<b>שק אבקה</b> '+D+' = מיקרוספורנגיום.','<b>גרגר אבקה</b> '+N+' = הגמטופיט הזכרי.','<b>תא נחשון:</b> מצמיח את הנחשון.','<b>תא גנרטיבי:</b> מתחלק לתאי זרע בלי שוטונים.','<b>כנפי אוויר</b> מהאקסינה, לפיזור ברוח.'])],
+['חשופי זרע: הצד הנקבי',pc('ovule')+ul(['<b>נוצלוס</b> '+D+' = מגהספורנגיום.','<b>אינטגומנט</b> '+D+': מעטפת אחת, ובה פתח: פומה.','מיוזה ← 4 תאים, שורדת לרוב מגהספורה אחת.','<b>גמטופיט נקבי</b> '+N+' בתוך הנוצלוס, נושא ארכגוניה וניזון ממנו.','<b>נחשון</b> חודר דרך הנוצלוס אל תא הביצה.'])+key('האבקה = הגרגר מגיע לפומה. הפריה = תא זרע מתאחד עם תא הביצה.')],
+['מביצית לזרע',pc('seed')+ul(['אינטגומנט '+D+' ← <b>קליפת הזרע</b> '+D+' (דור ההורה).','גמטופיט נקבי '+N+' ← <b>אנדוספרם ראשוני</b> '+N+' (מזון).','זיגוטה '+D+' ← <b>עובר</b> '+D+' (הדור החדש).'])+key('האנדוספרם הראשוני הוא n, לא 3n.')+ul(['<b>יתרונות הזרע:</b> הגנה, מזון מוכן, תרדמה ופיזור.'])],
+['מי מאכיל את מי',`<h3>הגמטופיט</h3>`+ul(['<b>טחבניים ושרכים:</b> פוטוסינתזה עצמאית.','<b>ליקופודיום:</b> לרוב מיקוריזה.','<b>סלגינלה:</b> תשמורת שבנבג.','<b>חשופי זרע:</b> הנקבי מהנוצלוס. הזכרי בתוך גרגר האבקה.'])+`<h3 style="margin-top:20px">הספורופיט</h3>`+ul(['<b>טחבניים:</b> תלוי בגמטופיט.','<b>שרכים וליקופודיים:</b> צעיר מהגמטופיט, בוגר עצמאי.','<b>חשופי זרע:</b> עובר מהאנדוספרם הראשוני, בוגר עצמאי.'])],
+['איפה, ומה מופץ',`<h3>אברי המין</h3>`+ul(['<b>טחבי כבד:</b> מבנים נישאים על התאלוס.','<b>טחבי עלים:</b> קודקודי הגמטופיט.','<b>שרכים:</b> על הפרותליון.','<b>ליקופודיום:</b> על הגמטופיט.','<b>סלגינלה:</b> בתוך דופן הנבג.','<b>חשופי זרע:</b> ארכגוניה בתוך הביצית.'])+`<h3 style="margin-top:20px">יחידת התפוצה</h3>`+ul(['<b>כולם</b> עד ליקופודיום: נבגים. בטחבי כבד גם גמות.','<b>סלגינלה:</b> מיקרוספורות ומגהספורות.','<b>חשופי זרע:</b> זרעים, וגרגרי אבקה לגמטופיט הזכרי.'])],
+['התאמות ליבשה',`<h3>בגוף</h3>`+ul(['<b>קוטיקולה:</b> פחות איבוד מים.','<b>פיות ופיוניות:</b> חילוף גזים.','<b>עצה:</b> מים ומינרלים. <b>שיפה:</b> סוכרים.','<b>ליגנין:</b> חוזק וצמיחה לגובה.'])+`<h3 style="margin-top:20px">ברבייה</h3>`+ul(['<b>טחבניים:</b> אברי מין עטופים, עובר מוגן.','<b>שרכים:</b> נבגים עמידים ואנולוס.','<b>סלגינלה:</b> גמטופיט בתוך הנבג.','<b>חשופי זרע:</b> אבקה, נחשון וזרע.'])+key('דופן: אקסינה חיצונית וקשיחה עם ספורופולנין, אינטינה פנימית וגמישה.')],
+['לא להתבלבל',`<p class="muted" style="margin-bottom:12px">נסו לענות, ואז לחצו.</p>`+tf([['פרוטונמה או פרותליון?','פרוטונמה: חוט של טחבי עלים. פרותליון: לב של שרכים.'],['ביצית או תא ביצה?','ביצית: מבנה שלם שהופך לזרע. תא ביצה: הגמטה הנקבית.'],['פיה או פיונית?','פיה: תמיד פתוחה, טחבי כבד. פיונית: עם תאי סגירה.'],['אנולוס או פריסטום?','אנולוס: שרכים. פריסטום: טחבי עלים.'],['אנתרידיום או ארכגוניום?','אנתרידיום: זכרי, תאי זרע. ארכגוניום: נקבי, תא ביצה.'],['הומוספורי או הטרוספורי?','הומו: נבג אחד, גמטופיט דו-מיני. הטרו: מיקרו זכרי ומגה נקבי.']])],
+['נכון או לא נכון?',`<p class="muted" style="margin-bottom:12px">בדיקה אחרונה. החליטו, ואז לחצו.</p>`+tf([['סלגינלה לא צריכה מים להפריה.','לא נכון. תאי הזרע שלה שוטניים.'],['הקליפטרה היא 2n.','לא נכון. n, שריד של הארכגוניום.'],['גמטות נוצרות במיוזה.','לא נכון. במיטוזה.'],['גרגר אבקה הוא גמטופיט זכרי.','נכון. n.'],['הנוצלוס הוא 2n.','נכון. זה המגהספורנגיום.'],['לטחבי עלים יש עצה ושיפה.','לא נכון. אין להם רקמות הובלה אמיתיות.'],['הפרותליון תלוי בספורופיט.','לא נכון. הוא עצמאי ופוטוסינתטי.']])+'<button class="btn" id="toq" style="width:100%;margin-top:8px">לבוחן התרגול</button>']];
+let si=0;const sl=$('sl');
+sl.innerHTML=SL.map(([h,b])=>`<div class="sd"><div><h2>${h}</h2>${b}</div></div>`).join('');$('sg').innerHTML=SL.map(()=>'<i></i>').join('');
+function smark(i){si=i;[...$('sg').children].forEach((e,j)=>e.classList.toggle('on',j<=i));$('sc').textContent=`${i+1}/${SL.length}`;$('sp').disabled=!i;$('sn').textContent=i==SL.length-1?'סיום':'הבא';store.set('slide',i)}
+function sgo(i,b='smooth'){if(i<0)return;if(i>=SL.length)return nav('home');sl.children[i].scrollTop=0;sl.scrollTo({left:-i*sl.clientWidth,behavior:b});smark(i)}
+let stm;sl.addEventListener('scroll',()=>{clearTimeout(stm);stm=setTimeout(()=>{if(!sl.clientWidth)return;const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);if(i!=si)smark(i)},120)});
+$('sn').onclick=()=>sgo(si+1);$('sp').onclick=()=>sgo(si-1);$('sx').onclick=()=>nav('home');$('run').onclick=()=>nav('sprint');
+addEventListener('keydown',e=>{if(cur=='sprint'){if(e.key=='ArrowLeft')sgo(si+1);if(e.key=='ArrowRight')sgo(si-1);if(e.key=='Escape')nav('home')}});
+addEventListener('resize',()=>cur=='sprint'&&sgo(si,'instant'));
+sl.onclick=e=>{const p=e.target.closest('.pic'),t=e.target.closest('.tf');if(p){const n={all:'g',g:'s',s:'all'}[p.dataset.p];p.dataset.p=p.dataset.show=n;p.nextElementSibling.textContent={all:'מוצג הכול',g:'מוצג: גמטופיט (n)',s:'מוצג: ספורופיט (2n)'}[n]}if(t&&!t.querySelector('b'))t.insertAdjacentHTML('beforeend',`<b>${t.dataset.a}</b>`);if(e.target.id=='toq')nav('quiz')};
+/* course start screen: one entry per exam topic. An entry with a view opens it; the rest wait for material. */
+const T4='טחבים, שרכים, ליקופודיים, שבטבטים וחשופי זרע';
+const art=s=>`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#e3f0ea"/>${s}</svg>`;
+const CT=[
+['מחזורי החיים',art(P('M80 18A32 32 0 0 1 80 82','none','#0a7a57',8)+P('M80 82A32 32 0 0 1 80 18','none','#c2410c',8)+C(80,18,11,'#c2410c','#fff',3)+C(80,82,11,'#0a7a57','#fff',3)+C(112,50,7,'#0a7a57','#fff',3)+C(48,50,7,'#c2410c','#fff',3))],
+['אצות וכחוליות',art(R(0,0,160,100,'#cfe8f0')+[52,80,108].map((x,i)=>P(`M${x} 104q-14 -20 0 -38t0 -${34+i%2*14}`,'none',i%2?'#2f7d3b':'#55a347',9)).join('')+rep(6,i=>C(18+i*8,24+Math.sin(i)*4,5,'#2b8a8f','#17595d',1.5))+rep(5,i=>C(118+i*7,30+Math.cos(i)*4,4.5,'#2b8a8f','#17595d',1.5)))],
+['פטריות',art(R(0,84,160,16,'#c4a27e')+P('M72 86Q76 62 72 46H90Q86 62 90 86Z','#f6ead2','#8a6845',2)+P('M42 50Q46 16 81 16Q116 16 120 50Q81 60 42 50Z','#c2410c','#7d2a08',2)+C(66,36,5,'#fbe9dc')+C(88,28,6,'#fbe9dc')+C(103,42,4,'#fbe9dc')+P('M118 86V70','none','#e8d6b4',7)+P('M106 71Q108 58 118 58Q129 58 131 71Z','#d9713c','#7d2a08',2))],
+[T4,`<div class="pics">${['moss','fern','sela','pine'].map(k=>svg(k)).join('')}</div>`,'home'],
+['מכוסי זרע',art(P('M80 100V52','none','#469240',6)+leaf(80,86,34,-28,9,'#55a347')+leaf(80,86,34,208,9,'#55a347')+rep(6,i=>`<ellipse cx="80" cy="23" rx="9" ry="15" fill="#e9a3c4" stroke="#a8487a" stroke-width="1.5" transform="rotate(${i*60} 80 42)"/>`)+C(80,42,8,'#f2b63c','#96610b',2))]];
+$('cs').innerHTML=CT.map(([n,p,v])=>v?`<button class="ct on" data-v="${v}">${p}<span><b>${n}</b>ציורים, נושאים, כרטיסיות, בוחן ומושגים<br><em>כניסה לנושא</em></span></button>`:`<div class="ct">${p}<span><b>${n}</b>עדיין אין כאן חומר</span></div>`).join('');
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.v)};
+/* routing */
+const VW={sprint:'ריצה לפני בוחן',topics:'נושאי הבוחן',cards:'כרטיסיות',quiz:'בוחן תרגול',terms:'מושגים'};
+function route(){const h=location.hash.slice(1),k=GR[h]||VW[h]||h=='home'?h:'course',g=GR[k],top=k=='course';cur=k;document.body.classList.toggle('course',top);for(const v of['course','home','group','sprint','topics','cards','quiz','terms'])$('v-'+v).hidden=v!=(g?'group':k);
+ $('ttl').textContent=g?g.n:top?'Agriculture Learning Platform':VW[k]||T4;$('ttl').className=k=='home'?'long':'';$('sub').textContent=g?g.f:top?'בחרו נושא. הנושאים מחולקים לפי הבחנים.':'לחצו על גמטופיט או ספורופיט כדי לראות איפה הוא בכל קבוצה, ואז היכנסו לקבוצה.';$('sub').hidden=!!VW[k];$('back').hidden=top;$('back').textContent=g?'חזרה לנושא':'כל הנושאים';$('tog').hidden=top||!!VW[k];
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v==(g?'home':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(g)openG(k);scrollTo(0,0);document.body.style.overflow=k=='sprint'?'hidden':'';if(k=='sprint'){setShow('all');const i=store.get('slide',0);sgo(i<SL.length-1?i:0,'instant')}}
+const nav=k=>{if(location.hash.slice(1)==k)route();else location.hash=k};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.v)};$('back').onclick=()=>nav(GR[cur]?'home':'course');
+$('grid').onclick=$('subs').onclick=e=>{const b=e.target.closest('[data-g]');if(b)nav(b.dataset.g)};
+$('tog').onclick=e=>{const b=e.target.closest('button');if(b)setShow(b.dataset.s)};
+addEventListener('hashchange',route);topics();mk();qstart();terms();route();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
